@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* God-mode color system */
+    --color-primary: #1e3a5f;
+    --color-primary-light: #2d4a6f;
+    --color-primary-dark: #152a45;
+    --color-accent: #f59e0b;
+    --color-accent-dark: #d97706;
+    --color-secondary: #e8e4df;
+    --color-secondary-dark: #d4cfc7;
+    --color-base: #f7f7f7;
+    --color-base-light: #fafafa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-slate-700 antialiased;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--color-base);
+  }
+
+  /* Improved focus states for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* Selection color */
+  ::selection {
+    background-color: rgba(30, 58, 95, 0.15);
+  }
+}
+
+@layer components {
+  /* Section spacing - each "screenful" feel */
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  /* Container with max-width for readability */
+  .container-readable {
+    @apply max-w-3xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Primary CTA button - full accent */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg shadow-lg transition-all duration-200;
+    @apply hover:shadow-xl hover:-translate-y-0.5;
+    @apply active:translate-y-0 active:shadow-md;
+    @apply disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+
+  /* Ghost/outline button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-6 py-3 rounded-lg transition-all duration-200;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-xl shadow-card border border-slate-100;
+    @apply hover:shadow-card-hover transition-shadow duration-200;
+  }
+
+  /* Most Popular pill */
+  .badge-popular {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-accent text-white;
+  }
+
+  /* Trust badge */
+  .trust-badge {
+    @apply flex items-center gap-2 text-sm font-semibold text-slate-700;
+  }
+
+  /* Mobile full-width button */
+  .btn-mobile-full {
+    @apply w-full sm:w-auto;
+  }
+}
+
+@layer utilities {
+  /* Text balance for better readability */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Contrast safe text */
+  .text-contrast {
+    @apply text-slate-800;
+  }
+}

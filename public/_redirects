@@ -1,0 +1,5 @@
+# Netlify redirects for Next.js static export
+# Handle trailing slashes and SPA routing
+/services/    /services/index.html    200
+/contact/     /contact/index.html     200
+/service-areas/  /service-areas/index.html  200
