@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Upload, CheckCircle, XCircle, Loader2, MessageSquare, Shield, Lock, Clock } from "lucide-react";
+import { Send, Upload, CheckCircle, XCircle, Loader2, MessageSquare, Shield, Lock, Clock, Camera } from "lucide-react";
+
+const PHONE_NUMBER = "(661) 610-9198";
+const PHONE_HREF = "tel:6616109198";
 
 export default function LeadForm() {
     const [loading, setLoading] = useState(false);
@@ -35,15 +38,15 @@ export default function LeadForm() {
         return (
             <div className="bg-white p-8 rounded-xl shadow-form text-center border-t-4 border-green-500">
                 <CheckCircle className="w-14 h-14 text-green-500 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-slate-800 mb-2">Request Received!</h3>
+                <h3 className="text-2xl font-bold text-slate-800 mb-2">Project Received!</h3>
                 <p className="text-slate-600 mb-3">
-                    We&apos;ll review your job and text or call you back within 2 hours to confirm your time slot.
+                    Jason will review your project and respond within 2 hours with a detailed assessment and quote.
                 </p>
                 <p className="text-sm text-slate-500 flex items-center justify-center gap-1.5">
                     <MessageSquare className="w-4 h-4 text-primary" />
-                    Have photos? Text them to{" "}
-                    <a href="sms:+16615550100" className="text-primary font-semibold hover:underline">
-                        (661) 555‑0100
+                    Have more photos? Text them to{" "}
+                    <a href={PHONE_HREF} className="text-primary font-semibold hover:underline">
+                        {PHONE_NUMBER}
                     </a>
                 </p>
             </div>
@@ -56,15 +59,15 @@ export default function LeadForm() {
             
             {/* Form header */}
             <div className="text-center mb-5">
-                <h3 className="text-xl font-bold text-slate-800 mb-1">Get a Fast Estimate</h3>
-                <p className="text-sm text-slate-500">We reply within 2 hours. Mon–Sat, 7am–6pm.</p>
+                <h3 className="text-xl font-bold text-slate-800 mb-1">Quick Quote</h3>
+                <p className="text-sm text-slate-500">Upload photos for rapid assessment. Response within 2 hours.</p>
             </div>
 
             {/* Reassurance bullets */}
             <div className="flex flex-wrap justify-center gap-3 mb-6 text-xs text-slate-500">
                 <span className="flex items-center gap-1">
                     <Shield className="w-3.5 h-3.5 text-green-500" />
-                    Licensed & Insured
+                    OSHA 30 Certified
                 </span>
                 <span className="flex items-center gap-1">
                     <Lock className="w-3.5 h-3.5 text-primary" />
@@ -72,7 +75,7 @@ export default function LeadForm() {
                 </span>
                 <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-accent" />
-                    No Obligation
+                    2-Hour Response
                 </span>
             </div>
 
@@ -84,9 +87,34 @@ export default function LeadForm() {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Reordered fields: ZIP first (easiest), then name, phone, etc. */}
-                <div className="grid grid-cols-3 gap-3">
-                    <div className="col-span-1">
+                {/* Name */}
+                <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Full Name *</label>
+                    <input
+                        required
+                        name="name"
+                        type="text"
+                        placeholder="Your name"
+                        className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition"
+                    />
+                </div>
+
+                {/* Phone */}
+                <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Phone *</label>
+                    <input
+                        required
+                        name="mobile"
+                        type="tel"
+                        inputMode="tel"
+                        placeholder="(661) 000-0000"
+                        className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition"
+                    />
+                </div>
+
+                {/* ZIP + Service Type */}
+                <div className="grid grid-cols-2 gap-3">
+                    <div>
                         <label className="block text-sm font-medium text-slate-700 mb-1">ZIP *</label>
                         <input
                             required
@@ -99,74 +127,54 @@ export default function LeadForm() {
                             className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition"
                         />
                     </div>
-                    <div className="col-span-2">
-                        <label className="block text-sm font-medium text-slate-700 mb-1">Full Name *</label>
-                        <input
-                            required
-                            name="name"
-                            type="text"
-                            placeholder="Jane Smith"
-                            className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition"
-                        />
+                    <div>
+                        <label className="block text-sm font-medium text-slate-700 mb-1">Project Type</label>
+                        <select
+                            name="serviceType"
+                            defaultValue="Not Sure Yet"
+                            className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition bg-white text-sm"
+                        >
+                            <option value="Not Sure Yet">General</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Structural">Structural</option>
+                            <option value="Property Management">Property Mgmt</option>
+                            <option value="Smart Home">Smart Home</option>
+                        </select>
                     </div>
                 </div>
 
+                {/* Photo Upload - Prominent */}
                 <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Phone *</label>
-                    <input
-                        required
-                        name="mobile"
-                        type="tel"
-                        inputMode="tel"
-                        placeholder="(661) 000‑0000"
-                        className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition"
-                    />
+                    <label className="block text-sm font-medium text-slate-700 mb-2">
+                        <span className="flex items-center gap-2">
+                            <Camera className="w-4 h-4 text-accent" />
+                            Project Photos (Recommended)
+                        </span>
+                    </label>
+                    <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 hover:border-accent transition">
+                        <div className="flex flex-col items-center gap-2">
+                            <Upload className="w-6 h-6 text-slate-400" />
+                            <span className="text-slate-600 text-sm font-medium">Click to upload photos</span>
+                            <span className="text-slate-400 text-xs">Up to 3 images (JPG, PNG)</span>
+                        </div>
+                        <input name="photos" type="file" multiple accept="image/*" className="hidden" />
+                    </label>
+                    <p className="text-xs text-slate-500 mt-2">
+                        Photos help us provide accurate quotes without site visits. Faster response guaranteed.
+                    </p>
                 </div>
 
+                {/* Description */}
                 <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Service Type *</label>
-                    <select
-                        required
-                        name="serviceType"
-                        defaultValue="Not Sure Yet"
-                        className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition bg-white"
-                    >
-                        <option value="Not Sure Yet">Not Sure Yet — Just Describe It</option>
-                        <optgroup label="— Booking Blocks —">
-                            <option value="Minimum Service Visit">Minimum Service Visit — $125</option>
-                            <option value="Half-Day (up to 4 hours)">Half-Day Block — $350 flat</option>
-                            <option value="Full-Day (up to 8 hours)">Full-Day Block — $650 flat</option>
-                        </optgroup>
-                        <optgroup label="— Smart Home (Synapse) —">
-                            <option value="Smart Doorbell + Lock Install">Smart Doorbell + Lock Install</option>
-                            <option value="Mesh Wi-Fi Optimization">Mesh Wi-Fi Optimization</option>
-                            <option value="Smart Thermostat Calibration">Smart Thermostat Calibration</option>
-                            <option value="Synapse Sync Package">Synapse Sync Package — $450+</option>
-                        </optgroup>
-                    </select>
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Job Description *</label>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Project Description *</label>
                     <textarea
                         required
                         name="description"
                         rows={3}
                         minLength={10}
-                        placeholder="e.g. 'Ceiling fan install, 3 door handles, patch drywall in hallway'"
+                        placeholder="Describe what needs fixing..."
                         className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition resize-none"
                     />
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Photos (optional)</label>
-                    <label className="flex flex-col items-center justify-center w-full h-20 border-2 border-slate-300 border-dashed rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 transition">
-                        <div className="flex items-center gap-2 text-slate-500 text-sm">
-                            <Upload className="w-4 h-4" />
-                            <span>Upload up to 3 photos</span>
-                        </div>
-                        <input name="photos" type="file" multiple accept="image/*" className="hidden" />
-                    </label>
                 </div>
 
                 <button
@@ -179,11 +187,11 @@ export default function LeadForm() {
                     ) : (
                         <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                     )}
-                    {loading ? "Sending..." : "Get My Estimate →"}
+                    {loading ? "Sending..." : "Get My Quote →"}
                 </button>
 
                 <p className="text-xs text-center text-slate-500">
-                    You won&apos;t be charged now. This just starts the conversation.
+                    You won&apos;t be charged now. This starts the assessment process.
                 </p>
             </form>
         </div>

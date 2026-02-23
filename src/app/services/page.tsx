@@ -1,166 +1,107 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-    Wrench,
-    DoorOpen,
-    Layers,
-    Lightbulb,
-    Tv,
+    Droplets,
     Home,
-    Wifi,
+    Building,
+    Cpu,
     CheckCircle,
     Phone,
     ChevronRight,
+    HardHat,
 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
+const PHONE_NUMBER = "(661) 610-9198";
+const PHONE_HREF = "tel:6616109198";
+
 export const metadata: Metadata = {
-    title: "Handyman Services in Bakersfield, CA | Synapse Handyman",
+    title: "OSHA-Certified Handyman Services | Bakersfield Pro-Ops",
     description:
-        "Synapse Handyman offers general repairs, door & hardware fixes, drywall patching, fixture installation, TV mounting, and home maintenance in Bakersfield, CA. Flat-rate bookings.",
+        "Professional handyman services in Bakersfield: Plumbing & Critical Systems, Structural & Interior Finishing, Property Management Solutions, Smart Home Automation. OSHA 30 Certified. Call (661) 610-9198.",
 };
 
 const services = [
     {
-        icon: Wrench,
-        id: "repairs",
-        title: "General Repairs & Punch Lists",
+        icon: Droplets,
+        id: "plumbing",
+        title: "Plumbing & Critical Systems",
         intro:
-            "Got a list that's been sitting on the fridge for months? That's exactly what we're built for. One visit, one pro, your whole list.",
+            "Specialized repairs leveraging years of former licensure and technical scope. From leak detection to fixture installation, we handle critical water systems with OSHA-certified safety protocols.",
         tasks: [
-            "Squeaky floors and stair treads",
-            "Cabinet doors and drawer hardware",
-            "Leaky faucets and running toilets",
-            "Broken blinds or window hardware",
-            "Weather stripping and door sweeps",
-            "Screen door repair or replacement",
-            "Caulking around tubs, sinks, and windows",
-            "Baby-proofing and safety installs",
+            "Leak detection and pipe repair",
+            "Fixture installation and replacement",
+            "Water heater connections",
+            "Drain cleaning and maintenance",
+            "Pressure testing",
+            "Emergency shut-off valve installation",
+            "Code compliance assessment",
+            "System documentation",
         ],
-        when: "Book a Small Fix Visit for 1–2 items or a Half-Day block if your list is 4+ items.",
-        accent: "bg-primary/5 border-primary/10",
-        iconBg: "bg-primary",
-    },
-    {
-        icon: DoorOpen,
-        id: "doors",
-        title: "Doors & Hardware",
-        intro:
-            "Doors that stick, slam, or don't latch right are one of the most common complaints we hear — and one of the most satisfying fixes to knock out.",
-        tasks: [
-            "Adjust and plane sticky or dragging doors",
-            "Fix misaligned door strikes and latches",
-            "Replace interior and exterior door handles",
-            "Install deadbolts and smart locks",
-            "Fix squeaky or worn door hinges",
-            "Adjust closet bifold and sliding doors",
-            "Replace door threshold and sweeps",
-            "Install or rehang interior doors",
-        ],
-        when: "Most door issues are resolved in under an hour. Bundle multiple doors into a Half-Day block for best value.",
-        accent: "bg-secondary border-secondary-dark",
-        iconBg: "bg-slate-700",
-    },
-    {
-        icon: Layers,
-        id: "drywall",
-        title: "Drywall & Paint Touch‑Ups",
-        intro:
-            "Nail holes, scuffs, dents, and small cracks shouldn't stare at you from the wall. We patch, texture-match, and touch up so it looks like it never happened.",
-        tasks: [
-            "Nail hole filling and finish sanding",
-            "Small to medium drywall patches (up to 6\")",
-            "Texture matching — orange peel, knockdown, smooth",
-            "Paint touch-ups to match existing color",
-            "Water stain repairs after leak fixes",
-            "Corner bead repair and dings on drywall edges",
-            "Scuff and scratch repair on walls and baseboards",
-            "Anchor hole repair after TV or shelf removal",
-        ],
-        when: "Send us a photo before booking — texture and paint matching works best when we can see the area ahead of time.",
-        accent: "bg-primary/5 border-primary/10",
-        iconBg: "bg-primary",
-    },
-    {
-        icon: Lightbulb,
-        id: "fixtures",
-        title: "Fixture Installation",
-        intro:
-            "New fixtures make a room feel fresh. We'll have them installed, leveled, and working before we pack up — no leaving half-assembled fans on the floor.",
-        tasks: [
-            "Ceiling fan installation (with existing wiring)",
-            "Light fixture swaps — pendants, vanities, flush mounts",
-            "Bathroom vanity and faucet installation",
-            "Kitchen faucet replacement",
-            "Showerhead and valve trim replacement",
-            "Bathroom exhaust fan replacement",
-            "Under-cabinet lighting installation",
-            "Doorbell installation (wired or battery)",
-        ],
-        when: "We handle fixture swaps — existing wiring or plumbing must already be in place. Not a licensed electrician or plumber.",
-        accent: "bg-secondary border-secondary-dark",
-        iconBg: "bg-slate-700",
-    },
-    {
-        icon: Tv,
-        id: "mounting",
-        title: "TV Mounting & Light Carpentry",
-        intro:
-            "From a clean gallery wall to a 75\" TV above the fireplace — we mount it level, hide the cables where possible, and leave no mess behind.",
-        tasks: [
-            "TV wall mounting — all sizes, all wall types",
-            "Cable concealment and cord management",
-            "Floating shelf installation",
-            "Curtain rod and drapery hardware",
-            "Picture hanging and gallery wall layouts",
-            "Towel bars, toilet paper holders, hooks",
-            "Closet organization systems (IKEA Pax, Elfa, etc.)",
-            "Mirror and heavy wall art mounting",
-        ],
-        when: "Let us know the TV size and wall type (drywall, concrete, brick) when booking so we bring the right hardware.",
+        when: "Former licensed plumber (FL) with 15 years experience. Work performed within CA handyman scope per Business and Professions Code.",
         accent: "bg-primary/5 border-primary/10",
         iconBg: "bg-primary",
     },
     {
         icon: Home,
-        id: "maintenance",
-        title: "Home Maintenance & Caulking",
+        id: "structural",
+        title: "Structural & Interior Finishing",
         intro:
-            "The annual to-do list that never gets done. Book a full-day block, give us the list, and start the year with everything checked off.",
+            "Expert drywall repair, flooring, and framing from a project manager who's completed 50+ homes with zero failed inspections. Structural integrity is our baseline, not a goal.",
         tasks: [
-            "Tub, tile, and shower re-caulking",
-            "Window and door exterior caulking",
-            "HVAC filter replacement and vent cleaning",
-            "Smoke and CO detector battery replacement",
-            "Gutter downspout and splash block adjustments",
-            "Attic hatch and access panel re-sealing",
-            "Dryer vent cleaning and reconnection",
-            "Outdoor hose bib and spigot checks",
+            "Drywall repair and texture matching",
+            "Interior framing modifications",
+            "Flooring installation and repair",
+            "Baseboard and trim work",
+            "Wall preparation and finishing",
+            "Load-bearing assessments",
+            "Code-compliant modifications",
+            "Inspection-ready workmanship",
         ],
-        when: "Great for seasonal maintenance. Many customers book a Full-Day block twice a year to stay on top of everything.",
+        when: "Zero failed inspection record across 50+ residential projects. We document everything for your peace of mind.",
         accent: "bg-secondary border-secondary-dark",
         iconBg: "bg-slate-700",
     },
     {
-        icon: Wifi,
-        id: "digital",
-        title: "Digital & Smart Home Services",
+        icon: Building,
+        id: "property",
+        title: "Property Management Solutions",
         intro:
-            "The \"Synapse\" in Synapse Handyman. We install, configure, and optimize smart home devices — not just hang them on the wall, but actually get them working the way they're supposed to.",
+            "Tailored maintenance for landlords and property managers. CAM & CPM certified credentials mean we understand the unique demands of rental property maintenance.",
         tasks: [
-            "Smart doorbell installation and app setup (Ring, Nest, Eufy)",
-            "Smart lock install and keypad programming",
-            "Mesh Wi-Fi system placement and optimization (Eero, Orbi, Google)",
-            "Smart thermostat installation and calibration (Nest, Ecobee, Honeywell)",
-            "Smart switch and dimmer replacement",
-            "Smart plug and energy monitor setup",
-            "Home security camera mounting and network config",
-            "Synapse Sync Package — full home tech audit + 3 device installs",
+            "Turnover preparation and repairs",
+            "Preventive maintenance programs",
+            "Tenant coordination",
+            "Emergency response",
+            "Safety compliance checks",
+            "Documentation and reporting",
+            "Bulk repair coordination",
+            "Vendor management support",
         ],
-        when: "Rates start at $125 for thermostat calibration up to $450+ for the full Synapse Sync Package. Text us your device list for a fast quote.",
+        when: "Certified Apartment Manager (CAM) and Certified Property Manager (CPM) credentials. We speak property management.",
         accent: "bg-primary/5 border-primary/10",
         iconBg: "bg-primary",
+    },
+    {
+        icon: Cpu,
+        id: "smart",
+        title: "Smart Systems & Automation",
+        intro:
+            "Modernizing homes via Chaotically Organized AI. Smart locks, thermostats, Wi-Fi optimization, and home automation that actually works—installed with infrastructure-grade precision.",
+        tasks: [
+            "Smart lock installation",
+            "Thermostat setup and calibration",
+            "Wi-Fi mesh network optimization",
+            "Security camera installation",
+            "Smart lighting systems",
+            "Home automation hubs",
+            "Device integration",
+            "User training and documentation",
+        ],
+        when: "Technical infrastructure experience from managing 250,000+ attendee event systems. Enterprise-grade reliability for your home.",
+        accent: "bg-secondary border-secondary-dark",
+        iconBg: "bg-slate-700",
     },
 ];
 
@@ -172,11 +113,16 @@ export default function ServicesPage() {
             {/* Hero */}
             <section className="bg-primary text-white pt-24 pb-12 sm:pb-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div className="inline-flex items-center gap-2 bg-accent/20 text-accent px-3 py-1.5 rounded-full text-sm font-semibold mb-4">
+                        <HardHat className="w-4 h-4" />
+                        OSHA 30 Certified Operations
+                    </div>
                     <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-                        What We Fix, Install & Maintain
+                        Core Competencies
                     </h1>
                     <p className="text-slate-300 text-lg max-w-2xl mx-auto mb-8">
-                        From a single sticky door to a full day of punch list work — Synapse Handyman handles the jobs that pile up around the house. Flat-rate pricing, real response times.
+                        Four pillars of operational excellence built over 15 years of construction, 
+                        infrastructure, and property management experience.
                     </p>
                     <div className="flex flex-wrap justify-center gap-3">
                         {services.map(({ id, title }) => (
@@ -230,11 +176,11 @@ export default function ServicesPage() {
                                         Book This Service →
                                     </Link>
                                     <a
-                                        href="tel:+16615550100"
+                                        href={PHONE_HREF}
                                         className="flex items-center gap-2 border border-slate-300 text-slate-600 hover:text-slate-900 font-medium px-6 py-2.5 rounded-lg text-sm transition"
                                     >
                                         <Phone className="w-4 h-4" />
-                                        Call to Ask
+                                        Call to Discuss
                                     </a>
                                 </div>
                             </div>
@@ -246,23 +192,24 @@ export default function ServicesPage() {
             {/* Bottom CTA */}
             <section className="bg-primary text-white py-14">
                 <div className="max-w-3xl mx-auto px-4 text-center">
-                    <h2 className="text-2xl sm:text-3xl font-bold mb-3">Don&apos;t See Your Job Listed?</h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold mb-3">Have a Unique Project?</h2>
                     <p className="text-primary-200 mb-7">
-                        Send us a description or a photo and we&apos;ll let you know if it&apos;s in our wheelhouse. Most general handyman tasks are.
+                        Send us a description or photos and we&apos;ll assess if it&apos;s within our operational scope. 
+                        Most infrastructure and repair challenges are.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link
                             href="/contact"
                             className="bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg transition shadow-lg"
                         >
-                            Send Us Your List →
+                            Submit Your Project →
                         </Link>
                         <a
-                            href="tel:+16615550100"
+                            href={PHONE_HREF}
                             className="flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-primary font-bold px-8 py-4 rounded-lg transition"
                         >
                             <Phone className="w-5 h-5" />
-                            (661) 555‑0100
+                            {PHONE_NUMBER}
                         </a>
                     </div>
                 </div>

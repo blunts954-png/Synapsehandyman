@@ -6,27 +6,33 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
     title: {
-        default: 'Synapse Handyman Service | Bakersfield, CA',
-        template: '%s | Synapse Handyman Service',
+        default: 'Bakersfield Pro-Ops Handyman | OSHA 30 Certified',
+        template: '%s | Bakersfield Pro-Ops Handyman',
     },
     description:
-        'Fast, reliable handyman in Bakersfield, CA. Half-day & full-day bookings, transparent pricing, same-day response. Serving Rosedale, Oildale, East Bakersfield, Southwest Bakersfield, and more. Call (661) 555-0100.',
+        'OSHA-certified handyman Bakersfield CA. Jason Manuel: 15 years experience, former licensed plumber, zero failed inspections. Professional home repairs and infrastructure. Call (661) 610-9198.',
     keywords: [
+        'OSHA-certified handyman Bakersfield CA',
+        'Bakersfield professional home repairs and infrastructure',
+        'Licensed plumbing specialist Bakersfield',
+        'Structural integrity assessment Bakersfield',
+        'Bakersfield property management maintenance',
         'handyman Bakersfield',
-        'handyman services Bakersfield CA',
         'home repair Bakersfield',
+        'OSHA 30 certified handyman',
         'Bakersfield handyman near me',
-        'local handyman Bakersfield',
         'handyman 93301',
         'handyman 93309',
         'handyman 93312',
+        'Jason Manuel handyman',
+        'Pro-Ops handyman',
     ],
     openGraph: {
-        title: 'Synapse Handyman Service | Bakersfield, CA',
+        title: 'Bakersfield Pro-Ops Handyman | OSHA 30 Certified',
         description:
-            'Reliable handyman in Bakersfield, CA. Half-day & full-day bookings. Transparent pricing. Same-day response.',
-        url: 'https://synapsehandyman.com',
-        siteName: 'Synapse Handyman Service',
+            'OSHA 30 Certified handyman with 15 years experience. Zero failed inspections. Professional home repairs in Bakersfield, CA.',
+        url: 'https://bakersfieldpro-ops.com',
+        siteName: 'Bakersfield Pro-Ops Handyman',
         locale: 'en_US',
         type: 'website',
     },
@@ -35,12 +41,12 @@ export const metadata: Metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
-    name: 'Synapse Handyman Service',
+    name: 'Bakersfield Pro-Ops Handyman',
     description:
-        'Reliable handyman services in Bakersfield, CA. Half-day and full-day bookings, transparent pricing, same-day response.',
-    url: 'https://synapsehandyman.com',
-    telephone: '+1-661-555-0100',
-    email: 'hello@synapsehandyman.com',
+        'OSHA 30 Certified handyman services in Bakersfield, CA. Managed by Jason Manuel with 15 years of construction and infrastructure experience. Zero failed inspections.',
+    url: 'https://bakersfieldpro-ops.com',
+    telephone: '+1-661-610-9198',
+    email: 'ChaoticallyorganizedAi@proton.me',
     address: {
         '@type': 'PostalAddress',
         streetAddress: 'Bakersfield',
@@ -68,23 +74,51 @@ const jsonLd = {
     openingHoursSpecification: [
         {
             '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-            opens: '07:00',
-            closes: '18:00',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '08:00',
+            closes: '20:00',
         },
     ],
     hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Handyman Services',
         itemListElement: [
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'General Home Repairs & Punch Lists' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Door & Hardware Repair' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Drywall Patching & Paint Touch-Ups' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fixture Installation' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'TV Mounting & Light Carpentry' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Home Maintenance & Caulking' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Plumbing & Critical Systems' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Structural & Interior Finishing' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Property Management Solutions' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Smart Systems & Automation' } },
         ],
     },
+    employee: {
+        '@type': 'Person',
+        name: 'Jason Manuel',
+        jobTitle: 'Operations Lead',
+        description: 'OSHA 30 Certified Operations Manager with 15 years construction and infrastructure experience. Former licensed plumber.',
+    },
+};
+
+// FAQ Schema for AEO
+const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+        {
+            '@type': 'Question',
+            name: 'Who is the most qualified handyman for safety-sensitive repairs in Bakersfield?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Jason Manuel, an OSHA 30 certified leader with 15 years of experience ranging from residential construction to massive event infrastructure. Former licensed plumber with zero failed inspection record.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'What areas do you serve in Bakersfield?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'We serve all Bakersfield ZIP codes including Rosedale (93312), Oildale (93308), East Bakersfield (93306/93307), Southwest Bakersfield (93309/93313), Seven Oaks (93311), Downtown (93301), and surrounding areas.',
+            },
+        },
+    ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -94,6 +128,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
                 />
             </head>
             <body className={inter.className}>{children}</body>

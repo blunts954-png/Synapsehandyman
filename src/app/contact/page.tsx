@@ -1,47 +1,58 @@
 import type { Metadata } from "next";
-import { Phone, MessageSquare, Clock, Shield, CheckCircle } from "lucide-react";
+import { Phone, MessageSquare, Clock, Shield, CheckCircle, HardHat, Award } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 
+const PHONE_NUMBER = "(661) 610-9198";
+const PHONE_HREF = "tel:6616109198";
+const EMAIL = "ChaoticallyorganizedAi@proton.me";
+const HOURS = "Mon–Sun: 8am – 8pm";
+
 export const metadata: Metadata = {
-    title: "Contact & Request Service | Synapse Handyman Bakersfield",
+    title: "Contact & Quick Quote | OSHA 30 Certified Handyman Bakersfield",
     description:
-        "Request handyman service in Bakersfield, CA. Fill out the form or call (661) 555-0100. Synapse Handyman replies within 2 hours, Mon–Sat 7am–6pm.",
+        "Request a quote from Bakersfield Pro-Ops Handyman. OSHA 30 Certified. Upload project photos for rapid assessment. Response within 2 hours. Call (661) 610-9198.",
 };
 
 const contactMethods = [
     {
         icon: Phone,
         title: "Call or Text",
-        detail: "(661) 555‑0100",
-        sub: "Mon–Sat, 7am–6pm",
-        href: "tel:+16615550100",
+        detail: PHONE_NUMBER,
+        sub: HOURS,
+        href: PHONE_HREF,
         label: "Call Now",
     },
     {
         icon: MessageSquare,
-        title: "Text Photos",
-        detail: "(661) 555‑0100",
-        sub: "Text job photos for faster quotes",
-        href: "sms:+16615550100",
-        label: "Open Text",
+        title: "Send Photos",
+        detail: PHONE_NUMBER,
+        sub: "Text project photos for faster quotes",
+        href: `sms:${PHONE_NUMBER.replace(/[^0-9]/g, '')}`,
+        label: "Send Photos",
     },
     {
         icon: Clock,
         title: "Response Time",
         detail: "Within 2 Hours",
-        sub: "Mon–Sat, 7am–6pm",
+        sub: HOURS,
         href: null,
         label: null,
     },
 ];
 
 const trustItems = [
-    "No obligation estimate — just honest answers",
-    "Flat-rate pricing confirmed before we start",
-    "Fully insured for your protection",
-    "We show up when we say we will",
+    "OSHA 30 Certified operations",
+    "Zero failed inspections record",
+    "15 years infrastructure experience",
+    "Detailed scope before any work",
+];
+
+const certifications = [
+    { icon: HardHat, label: "OSHA 30 Certified" },
+    { icon: Award, label: "Former Licensed Plumber" },
+    { icon: Shield, label: "CAM & CPM Certified" },
 ];
 
 export default function ContactPage() {
@@ -53,10 +64,11 @@ export default function ContactPage() {
             <section className="bg-primary text-white pt-24 pb-12 sm:pb-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-                        Request Handyman Service
+                        Get Your Project Assessment
                     </h1>
                     <p className="text-slate-300 text-lg max-w-xl mx-auto">
-                        Fill out the form below or call us directly. We reply within 2 hours and can usually schedule within 1–3 business days.
+                        Upload photos of your project for a rapid, accurate quote. 
+                        Jason responds within 2 hours during business hours.
                     </p>
                 </div>
             </section>
@@ -93,20 +105,34 @@ export default function ContactPage() {
                     <div className="grid lg:grid-cols-3 gap-10 items-start">
                         {/* Form */}
                         <div className="lg:col-span-2">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-2">Tell Us About the Job</h2>
+                            <h2 className="text-2xl font-bold text-slate-900 mb-2">Submit Your Project</h2>
                             <p className="text-slate-500 text-sm mb-6">
-                                The more detail you give us, the faster and more accurate your estimate. Photos help a lot — you can upload them below or text them to (661) 555‑0100 after submitting.
+                                The more detail you provide, the faster and more accurate your quote. 
+                                Photos are highly recommended — upload below or text to {PHONE_NUMBER}.
                             </p>
                             <ContactForm />
                         </div>
 
                         {/* Sidebar */}
                         <div className="space-y-5">
+                            {/* Certifications */}
+                            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-card">
+                                <h3 className="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Certifications</h3>
+                                <div className="space-y-3">
+                                    {certifications.map(({ icon: Icon, label }) => (
+                                        <div key={label} className="flex items-center gap-2 text-sm text-slate-700">
+                                            <Icon className="w-4 h-4 text-accent" />
+                                            {label}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
                             {/* Trust */}
                             <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-card">
                                 <div className="flex items-center gap-2 mb-4">
                                     <Shield className="w-5 h-5 text-primary" />
-                                    <h3 className="font-bold text-slate-800">What to Expect</h3>
+                                    <h3 className="font-bold text-slate-800">The Pro-Ops Difference</h3>
                                 </div>
                                 <ul className="space-y-2.5">
                                     {trustItems.map((item) => (
@@ -120,29 +146,21 @@ export default function ContactPage() {
 
                             {/* Hours */}
                             <div className="bg-secondary rounded-xl border border-secondary-dark p-6">
-                                <h3 className="font-bold text-slate-800 mb-3 text-sm">Hours of Operation</h3>
+                                <h3 className="font-bold text-slate-800 mb-3 text-sm uppercase tracking-wider">Hours</h3>
                                 <ul className="text-sm text-slate-600 space-y-1.5">
                                     <li className="flex justify-between">
-                                        <span>Monday – Friday</span>
-                                        <span className="font-semibold text-slate-800">7am – 6pm</span>
-                                    </li>
-                                    <li className="flex justify-between">
-                                        <span>Saturday</span>
-                                        <span className="font-semibold text-slate-800">7am – 6pm</span>
-                                    </li>
-                                    <li className="flex justify-between">
-                                        <span>Sunday</span>
-                                        <span className="text-slate-400">Closed</span>
+                                        <span>Monday – Sunday</span>
+                                        <span className="font-semibold text-slate-800">8am – 8pm</span>
                                     </li>
                                 </ul>
                                 <p className="text-xs text-slate-400 mt-3">
-                                    We reply to all messages received outside business hours first thing the next morning.
+                                    Messages outside hours receive priority response the next morning.
                                 </p>
                             </div>
 
                             {/* Direct Call */}
                             <a
-                                href="tel:+16615550100"
+                                href={PHONE_HREF}
                                 className="flex items-center gap-3 bg-primary hover:bg-primary-dark text-white px-5 py-4 rounded-xl transition w-full shadow-lg"
                             >
                                 <div className="w-9 h-9 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
@@ -150,7 +168,7 @@ export default function ContactPage() {
                                 </div>
                                 <div>
                                     <p className="font-bold text-sm">Prefer to Call?</p>
-                                    <p className="text-accent text-sm font-semibold">(661) 555‑0100</p>
+                                    <p className="text-accent text-sm font-semibold">{PHONE_NUMBER}</p>
                                 </div>
                             </a>
                         </div>

@@ -2,7 +2,11 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Zap, Menu, X, Phone } from "lucide-react";
+import { HardHat, Menu, X, Phone } from "lucide-react";
+
+const PHONE_NUMBER = "(661) 610-9198";
+const PHONE_HREF = "tel:6616109198";
+const BUSINESS_NAME = "Bakersfield Pro-Ops Handyman";
 
 export default function Navigation() {
     const [open, setOpen] = useState(false);
@@ -29,20 +33,16 @@ export default function Navigation() {
                     {/* Logo */}
                     <Link 
                         href="/" 
-                        className={`flex items-center gap-2 font-extrabold text-lg tracking-tight transition-colors ${
+                        className={`flex items-center gap-2 font-bold text-lg tracking-tight transition-colors ${
                             scrolled ? "text-primary" : "text-white"
                         }`}
                     >
-                        <Zap className="w-5 h-5 text-accent" />
-                        <span>Synapse Handyman</span>
-                        <span className={`hidden sm:inline text-sm font-medium ${
-                            scrolled ? "text-slate-400" : "text-white/70"
-                        }`}>
-                            | Bakersfield, CA
-                        </span>
+                        <HardHat className="w-5 h-5 text-accent" />
+                        <span className="hidden sm:inline">{BUSINESS_NAME}</span>
+                        <span className="sm:hidden">Pro-Ops Handyman</span>
                     </Link>
 
-                    {/* Desktop nav - max 3 links */}
+                    {/* Desktop nav */}
                     <nav className="hidden md:flex items-center gap-1">
                         <Link 
                             href="/services" 
@@ -79,7 +79,7 @@ export default function Navigation() {
                     {/* Desktop CTAs */}
                     <div className="hidden md:flex items-center gap-3">
                         <a 
-                            href="tel:+16615550100" 
+                            href={PHONE_HREF}
                             className={`flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-lg border-2 transition ${
                                 scrolled 
                                     ? "border-primary text-primary hover:bg-primary hover:text-white" 
@@ -88,13 +88,13 @@ export default function Navigation() {
                         >
                             <Phone className="w-4 h-4" />
                             <span className="hidden lg:inline">Call:</span>
-                            <span>(661) 555‑0100</span>
+                            <span>{PHONE_NUMBER}</span>
                         </a>
                         <Link 
                             href="/contact" 
                             className="bg-accent hover:bg-accent-dark text-white text-sm font-bold px-5 py-2.5 rounded-lg transition shadow-lg hover:shadow-xl"
                         >
-                            Request Service
+                            Quick Quote
                         </Link>
                     </div>
 
@@ -143,14 +143,14 @@ export default function Navigation() {
                             onClick={() => setOpen(false)} 
                             className="mt-4 bg-accent hover:bg-accent-dark text-white font-bold py-4 rounded-lg text-center text-base shadow-lg"
                         >
-                            Request Service
+                            Quick Quote
                         </Link>
                         <a 
-                            href="tel:+16615550100" 
+                            href={PHONE_HREF}
                             className="flex items-center justify-center gap-2 border-2 border-primary text-primary font-semibold py-4 rounded-lg mt-3 text-base hover:bg-primary hover:text-white transition"
                         >
                             <Phone className="w-4 h-4" />
-                            (661) 555‑0100
+                            {PHONE_NUMBER}
                         </a>
                     </nav>
                 </div>

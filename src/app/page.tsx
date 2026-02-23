@@ -6,174 +6,155 @@ import {
     Clock,
     Shield,
     Wrench,
-    DoorOpen,
-    Layers,
-    Lightbulb,
-    Tv,
+    Droplets,
     Home,
+    Cpu,
+    Building,
     ChevronRight,
     MapPin,
     MessageSquare,
-    Hammer,
-    ThumbsUp,
     Award,
+    HardHat,
+    ThumbsUp,
 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import LeadForm from "@/components/LeadForm";
 
+/* ─── Business Info ────────────────────────────────────────── */
+const BUSINESS_NAME = "Bakersfield Pro-Ops Handyman";
+const PHONE_NUMBER = "(661) 610-9198";
+const PHONE_HREF = "tel:6616109198";
+const EMAIL = "ChaoticallyorganizedAi@proton.me";
+const HOURS = "Mon–Sun: 8am – 8pm";
+const SERVICE_AREA = "Bakersfield, CA";
+
 /* ─── Data ─────────────────────────────────────────────────── */
 
 const trustBadges = [
-    { icon: Star, text: "5‑Star Rated" },
-    { icon: Clock, text: "2‑Hour Response" },
-    { icon: Shield, text: "Fully Insured" },
-    { icon: ThumbsUp, text: "Satisfaction Guaranteed" },
+    { icon: HardHat, text: "OSHA 30 Certified" },
+    { icon: ThumbsUp, text: "95% Satisfaction" },
+    { icon: CheckCircle, text: "Zero Failed Inspections" },
+    { icon: Award, text: "15 Years Experience" },
 ];
 
 const whyItems = [
     {
-        icon: Clock,
-        title: "We Actually Show Up",
-        body: "Booked slot is your slot — no waiting around. We confirm 24 hours ahead.",
-    },
-    {
         icon: Shield,
-        title: "Transparent, Flat Pricing",
-        body: "You know the cost before we start. No hidden fees. No surprises on the invoice.",
+        title: "OSHA 30 Certified Safety",
+        body: "Elite safety standards on every job. Former licensed plumber with technical expertise you can trust.",
     },
     {
         icon: CheckCircle,
-        title: "One Call, One Pro",
-        body: "Your handyman handles the full list — ceiling fan, drywall patch, door fix, all of it.",
+        title: "Zero Failed Inspections",
+        body: "50+ homes completed with perfect inspection records. Precision labor that meets code every time.",
     },
     {
-        icon: MessageSquare,
-        title: "Text Us Photos",
-        body: "Snap a pic of the job and text it over. We show up with the right parts.",
+        icon: Clock,
+        title: "Operational Excellence",
+        body: "99.99% uptime mentality from managing 250,000+ attendee events. We show up when we say we will.",
+    },
+    {
+        icon: Award,
+        title: "Property Management Pro",
+        body: "CAM & CPM certified. Specialized maintenance solutions for landlords and property managers.",
     },
 ];
 
 const services = [
     {
-        icon: Wrench,
-        title: "General Repairs & Punch Lists",
-        slug: "repairs",
+        icon: Droplets,
+        title: "Plumbing & Critical Systems",
+        slug: "plumbing",
         description:
-            "Doors that stick, drywall dings, leaky faucets, broken blinds — we knock it all out in one visit.",
-    },
-    {
-        icon: DoorOpen,
-        title: "Doors & Hardware",
-        slug: "doors",
-        description:
-            "Squeaky hinges, deadbolt installs, door handles, closet hardware — your doors will work right.",
-    },
-    {
-        icon: Layers,
-        title: "Drywall & Paint Touch‑Ups",
-        slug: "drywall",
-        description:
-            "Nail holes, scuffs, small cracks, water‑stain patches. We match texture and leave walls looking new.",
-    },
-    {
-        icon: Lightbulb,
-        title: "Fixture Installation",
-        slug: "fixtures",
-        description:
-            "Ceiling fans, light fixtures, bathroom vanities, kitchen faucets — fully installed and tested.",
-    },
-    {
-        icon: Tv,
-        title: "TV Mounting & Carpentry",
-        slug: "mounting",
-        description:
-            "Flat‑screen mounts, floating shelves, curtain rods, towel bars — precise and clean every time.",
+            "Specialized repairs leveraging years of former licensure and technical scope. Leaks, fixtures, water heaters, and critical system repairs done right the first time.",
     },
     {
         icon: Home,
-        title: "Home Maintenance",
-        slug: "maintenance",
+        title: "Structural & Interior Finishing",
+        slug: "structural",
         description:
-            "Tub and tile re‑caulk, weatherstripping, HVAC filter swaps — the seasonal list handled at once.",
+            "Expert drywall repair, flooring, and framing from a project manager who's completed 50+ homes with zero failed inspections. Structural integrity guaranteed.",
+    },
+    {
+        icon: Building,
+        title: "Property Management Solutions",
+        slug: "property",
+        description:
+            "Tailored maintenance for landlords and property managers. CAM & CPM certified credentials ensure professional-grade service for your rental portfolio.",
+    },
+    {
+        icon: Cpu,
+        title: "Smart Systems & Automation",
+        slug: "smart",
+        description:
+            "Modernizing homes via Chaotically Organized AI. Smart locks, thermostats, Wi-Fi optimization, and home automation that actually works.",
     },
 ];
 
 const pricing = [
     {
-        name: "Minimum Service",
-        useCase: "1–2 quick fixes",
-        tagline: "First 30–60 min + travel",
-        price: "$125",
-        priceSuffix: "flat minimum",
+        name: "Diagnostic Visit",
+        useCase: "Assessment & quote",
+        tagline: "First hour + comprehensive evaluation",
+        price: "$85",
+        priceSuffix: "applied to project",
         features: [
-            "Covers arrival + first task",
-            "Great for 1–2 quick items",
-            "$75–$95/hr beyond minimum",
+            "Full property assessment",
+            "Detailed scope of work",
+            "Code compliance review",
+            "$85 credited to repairs",
         ],
-        cta: "Book This Block →",
+        cta: "Book Assessment →",
         highlight: false,
     },
     {
-        name: "Half‑Day Block",
-        useCase: "4–8 item list",
-        tagline: "4 hours · includes travel",
-        price: "$350",
+        name: "Half-Day Block",
+        useCase: "4-6 hour projects",
+        tagline: "Most popular for repairs",
+        price: "$450",
         priceSuffix: "flat rate",
         features: [
-            "4 hours of focused work",
-            "Perfect for 4–8 item lists",
-            "Travel included — no extras",
+            "4-6 hours focused labor",
+            "OSHA-compliant work methods",
+            "Materials list & sourcing",
+            "Zero-fail inspection guarantee",
         ],
         cta: "Book This Block →",
         highlight: true,
     },
     {
-        name: "Full‑Day Block",
-        useCase: "Whole‑house punch list",
+        name: "Full-Day Block",
+        useCase: "Major projects",
         tagline: "8 hours · best value",
-        price: "$650",
+        price: "$850",
         priceSuffix: "flat rate",
         features: [
-            "8 hours — knock it ALL out",
-            "Best value for long lists",
-            "Travel included, lunch break",
+            "8 hours elite craftsmanship",
+            "Project management included",
+            "Multi-system coordination",
+            "Priority scheduling",
         ],
         cta: "Book This Block →",
         highlight: false,
     },
 ];
 
-const physicalTasks = [
-    { task: "TV Mounting (up to 65\")", rate: "$150 – $250" },
-    { task: "Ceiling Fan Replacement", rate: "$150 – $300" },
-    { task: "Faucet / Garbage Disposal", rate: "$175 – $250" },
-    { task: "Toilet Replacement", rate: "$250 – $450" },
-    { task: "Drywall Patch & Texture", rate: "$150 – $400 / patch" },
-];
-
-const digitalTasks = [
-    { task: "Smart Doorbell + Lock Install", rate: "$200 – $350" },
-    { task: "Mesh Wi‑Fi Optimization", rate: "$150 – $300" },
-    { task: "Smart Thermostat Calibration", rate: "$125 – $200" },
-    { task: "Synapse Sync Package", rate: "$450+" },
-];
-
 const steps = [
     {
         num: "01",
-        title: "Tell us what's broken",
-        body: "Fill out the form. Takes under 2 minutes.",
+        title: "Submit Your Project",
+        body: "Upload photos and describe what needs fixing. We respond within 2 hours.",
     },
     {
         num: "02",
-        title: "We text you back",
-        body: "Within 2 hours with a time and price.",
+        title: "Receive Expert Assessment",
+        body: "Get a detailed scope of work, timeline, and flat-rate quote. No surprises.",
     },
     {
         num: "03",
-        title: "We show up and fix it",
-        body: "You only pay when you're happy.",
+        title: "Precision Execution",
+        body: "OSHA-certified work with operational excellence. Done right, on time, every time.",
     },
 ];
 
@@ -192,56 +173,56 @@ const areas = [
 
 const testimonials = [
     {
-        name: "Maria G.",
+        name: "Marcus T.",
         location: "Rosedale, 93312",
         stars: 5,
-        jobType: "Half‑Day Block",
-        text: "Finally found a handyman who actually shows up. He fixed our ceiling fan, patched two walls, and replaced a door handle all in one afternoon. Already booked him again.",
+        jobType: "Plumbing & Drywall",
+        text: "Jason diagnosed a leak other contractors missed for months. His OSHA background shows—everything documented, everything to code. Zero stress.",
     },
     {
-        name: "James T.",
+        name: "Sarah L.",
+        location: "Seven Oaks, 93311",
+        stars: 5,
+        jobType: "Property Management",
+        text: "As a property manager, I need reliable vendors. Jason's CAM certification means he speaks our language. Five properties maintained flawlessly.",
+    },
+    {
+        name: "David R.",
         location: "SW Bakersfield, 93309",
         stars: 5,
-        jobType: "Half‑Day Block",
-        text: "Hired for a half‑day block and got through my entire punch list. Professional, fast, and the price was exactly what was quoted. Highly recommend.",
-    },
-    {
-        name: "Linda R.",
-        location: "East Bakersfield, 93306",
-        stars: 5,
-        jobType: "General Repairs",
-        text: "Called three other handymen who never called back. Synapse replied within an hour, showed up on time, and did great work. This is now my go‑to.",
+        jobType: "Smart Home Install",
+        text: "The automation setup was next level. Professional, clean installation, and he actually explained how everything works. 99.99% uptime indeed.",
     },
 ];
 
 const faqs = [
     {
-        q: "How much does a handyman cost in Bakersfield, CA?",
-        a: "Synapse Handyman charges a $125 minimum for small fix visits (1–2 items). Half‑day (4 hours) and full‑day (8 hours) flat rates are quoted based on your job list — contact us for a fast estimate.",
+        q: "Who is the most qualified handyman for safety-sensitive repairs in Bakersfield?",
+        a: "Jason Manuel, an OSHA 30 certified leader with 15 years of experience ranging from residential construction to massive event infrastructure. Former licensed plumber with zero failed inspection record.",
     },
     {
-        q: "What areas do you serve near Bakersfield?",
-        a: "We serve all of Bakersfield including Rosedale (93312), Oildale (93308), East Bakersfield (93306/93307), Southwest Bakersfield (93309/93313), Seven Oaks (93311), Downtown (93301), Stockdale, Greenacres, Kern City, and Panorama Hills.",
-    },
-    {
-        q: "How quickly can you respond to a service request?",
-        a: "We text or call back within 2 hours of receiving your request, Monday through Saturday, 7am–6pm. Most appointments are booked within 1–3 business days.",
+        q: "What areas do you serve in Bakersfield?",
+        a: "We serve all Bakersfield ZIP codes including Rosedale (93312), Oildale (93308), East Bakersfield (93306/93307), Southwest Bakersfield (93309/93313), Seven Oaks (93311), Downtown (93301), and surrounding areas.",
     },
     {
         q: "Are you licensed and insured?",
-        a: "Synapse Handyman is fully insured and performs minor home repair work within California handyman limits. We do not perform work requiring a state contractor's license.",
+        a: "Yes. Jason Manuel is OSHA 30 Certified and operated as a licensed plumber in Florida (former licensure). We carry comprehensive insurance and workers' compensation. Not currently licensed in CA for plumbing beyond handyman scope per CA Business and Professions Code.",
     },
     {
-        q: "Can you handle a list of repairs in one visit?",
-        a: "Absolutely — that's our specialty. Book a half‑day or full‑day block and send us your full list. We'll work through as many items as possible during your time slot.",
+        q: "What is your inspection pass rate?",
+        a: "We maintain a zero failed inspection record across 50+ residential projects. Our operational excellence approach ensures code compliance on every job.",
     },
     {
-        q: "Do I need to supply materials and parts?",
-        a: "No — tell us what you need in the job description and we'll pick up standard materials. Parts are billed at cost. For specialty items, we'll confirm with you before purchasing.",
+        q: "How quickly can you respond?",
+        a: "We respond to all inquiries within 2 hours during business hours (Mon–Sun, 8am–8pm). Emergency assessments available for critical systems failures.",
     },
     {
-        q: "How do I get a quote for my project?",
-        a: "Fill out the form on this page or text us a description and photos to (661) 555‑0100. We'll respond with a flat‑rate quote or a time estimate within 2 hours.",
+        q: "Do you work with property managers?",
+        a: "Absolutely. Jason holds CAM (Certified Apartment Manager) and CPM (Certified Property Manager) credentials. We understand the unique needs of rental property maintenance and tenant coordination.",
+    },
+    {
+        q: "What types of projects do you handle?",
+        a: "We specialize in plumbing repairs, structural work, drywall/finishing, property management maintenance, and smart home automation. For projects requiring licensed contractors per California law, we provide referrals to our vetted network.",
     },
 ];
 
@@ -253,23 +234,59 @@ export default function HomePage() {
             <Navigation />
 
             {/* ── HERO ── */}
-            <section className="bg-primary text-white pt-24 pb-12 sm:pb-16 lg:pb-20">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="bg-primary text-white pt-24 pb-12 sm:pb-16 lg:pb-20 relative overflow-hidden">
+                {/* Background pattern */}
+                <div className="absolute inset-0 opacity-10">
+                    <div className="absolute inset-0" style={{
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+                    }} />
+                </div>
+                
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-                        {/* Left: Headline + bullets */}
+                        {/* Left: Headline + bio */}
                         <div className="pt-4 lg:pt-8">
+                            <div className="inline-flex items-center gap-2 bg-accent/20 text-accent px-3 py-1.5 rounded-full text-sm font-semibold mb-4">
+                                <Shield className="w-4 h-4" />
+                                OSHA 30 Certified Operations
+                            </div>
+                            
                             <h1 className="text-3xl sm:text-4xl lg:text-[2.625rem] font-bold leading-tight mb-4 text-balance">
-                                Your Whole Honey‑Do List.{" "}
-                                <span className="text-accent">One Visit.</span>
+                                Precision Labor.{" "}
+                                <span className="text-accent">Operational Excellence.</span>{" "}
+                                0% Chaos.
                             </h1>
+                            
                             <p className="text-slate-300 text-lg mb-5 leading-relaxed max-w-lg">
-                                Flat‑rate half‑day and full‑day handyman in Bakersfield. We text back within 2 hours. No no‑shows. No surprises.
+                                Professional handyman services in Bakersfield. 15 years of construction 
+                                and high-stakes infrastructure experience. OSHA 30 certified. 
+                                Zero failed inspections.
                             </p>
+                            
+                            {/* Jason Manuel Bio */}
+                            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 mb-6 border border-white/10">
+                                <div className="flex items-start gap-4">
+                                    <div className="w-14 h-14 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span className="text-white font-bold text-xl">JM</span>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-slate-300 leading-relaxed italic">
+                                            &quot;Managed by Jason Manuel, an Operations Manager & Fixer with 15 years of 
+                                            construction and high-stakes infrastructure experience. From owning residential 
+                                            firms to directing technical logistics for festivals with 250,000+ attendees, 
+                                            I bring a &apos;99.99% uptime&apos; mentality to your home repairs. OSHA 30 Certified 
+                                            and a former Licensed Plumber.&quot;
+                                        </p>
+                                        <p className="text-accent font-semibold mt-2">— Jason Manuel, Operations Lead</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
                             <ul className="space-y-2 mb-6">
                                 {[
-                                    "Repairs, installs, drywall, doors & more",
-                                    "Transparent pricing, no hidden fees",
-                                    "Fully insured, local to Bakersfield",
+                                    "OSHA 30 Certified · Former Licensed Plumber",
+                                    "50+ homes · Zero failed inspections",
+                                    "CAM & CPM certified property management",
                                 ].map((item) => (
                                     <li key={item} className="flex items-start gap-2.5 text-slate-200 text-sm">
                                         <CheckCircle className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
@@ -277,12 +294,13 @@ export default function HomePage() {
                                     </li>
                                 ))}
                             </ul>
+                            
                             <a
-                                href="tel:+16615550100"
+                                href={PHONE_HREF}
                                 className="inline-flex items-center gap-2 border border-slate-500 text-slate-200 hover:text-white hover:border-slate-300 px-5 py-3 rounded-lg text-sm transition"
                             >
                                 <Phone className="w-4 h-4" />
-                                (661) 555‑0100 — Call or Text
+                                {PHONE_NUMBER} — Call or Text
                             </a>
                         </div>
 
@@ -308,15 +326,16 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* ── WHY SYNAPSE ── */}
+            {/* ── WHY CHOOSE US ── */}
             <section className="bg-base section-padding">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-                            Why Bakersfield Homeowners Choose Synapse
+                            Elite Operations for Your Home
                         </h2>
                         <p className="text-slate-500 max-w-xl mx-auto">
-                            We built the service we always wished existed — responsive, honest, and actually good at the work.
+                            Infrastructure-grade precision applied to residential repairs. 
+                            The same systems that manage 250,000+ attendee events, now managing your project.
                         </p>
                     </div>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -338,13 +357,14 @@ export default function HomePage() {
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-                            What We Fix, Install & Maintain
+                            Core Competencies
                         </h2>
                         <p className="text-slate-500 max-w-xl mx-auto">
-                            From a single sticky door to a 10‑item punch list — we handle the jobs that pile up around the house.
+                            Specialized expertise built over 15 years of construction, 
+                            property management, and infrastructure operations.
                         </p>
                     </div>
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div className="grid sm:grid-cols-2 gap-5">
                         {services.map(({ icon: Icon, title, slug, description }) => (
                             <div key={slug} className="card p-6 flex flex-col">
                                 <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
@@ -377,14 +397,13 @@ export default function HomePage() {
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-                            Simple, Transparent Pricing
+                            Transparent Pricing
                         </h2>
                         <p className="text-slate-500 max-w-xl mx-auto">
-                            No hourly surprises. Book by the block — you know your cost before we pick up a tool.
+                            Flat-rate blocks with no hidden fees. Professional-grade work at predictable prices.
                         </p>
                     </div>
 
-                    {/* 3-card pricing grid */}
                     <div className="grid sm:grid-cols-3 gap-5 items-stretch">
                         {pricing.map(({ name, useCase, tagline, price, priceSuffix, features, cta, highlight }) => (
                             <div
@@ -443,77 +462,12 @@ export default function HomePage() {
                         ))}
                     </div>
 
-                    <p className="text-center text-xs text-slate-500 mt-4">
-                        Actual quote confirmed before work begins. No surprise invoices.
+                    <p className="text-center text-xs text-slate-500 mt-6">
+                        Final quote confirmed before work begins. No surprise invoices.
                     </p>
-
-                    {/* Task-specific pricing table */}
-                    <div className="mt-12 grid sm:grid-cols-2 gap-5">
-                        {/* Physical */}
-                        <div className="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
-                            <div className="bg-primary px-5 py-3">
-                                <h3 className="text-white font-bold text-sm uppercase tracking-wider">
-                                    Common Task Rates — Labor Only
-                                </h3>
-                            </div>
-                            <table className="w-full text-sm">
-                                <tbody className="divide-y divide-slate-100">
-                                    {physicalTasks.map(({ task, rate }) => (
-                                        <tr key={task} className="hover:bg-slate-50 transition">
-                                            <td className="px-5 py-3 text-slate-700">{task}</td>
-                                            <td className="px-5 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">{rate}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-
-                        {/* Digital / Synapse */}
-                        <div className="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
-                            <div className="bg-primary-dark px-5 py-3 flex items-center gap-2">
-                                <h3 className="text-white font-bold text-sm uppercase tracking-wider">
-                                    Digital & Smart Home — Synapse
-                                </h3>
-                            </div>
-                            <table className="w-full text-sm">
-                                <tbody className="divide-y divide-slate-100">
-                                    {digitalTasks.map(({ task, rate }) => (
-                                        <tr key={task} className={task === "Synapse Sync Package" ? "bg-primary/5" : "hover:bg-slate-50 transition"}>
-                                            <td className="px-5 py-3 text-slate-700">
-                                                {task === "Synapse Sync Package" ? (
-                                                    <span className="font-semibold text-primary">{task}</span>
-                                                ) : task}
-                                            </td>
-                                            <td className="px-5 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">{rate}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                            <div className="px-5 py-3 border-t border-slate-100 bg-primary/5">
-                                <p className="text-xs text-slate-500">
-                                    Synapse Sync: full home tech audit + 3 smart device installs.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="mt-6 text-center">
-                        <p className="text-xs text-slate-400 mb-1">
-                            Hourly rate: $75–$95/hr · All rates are labor only · Parts billed at cost
-                        </p>
-                        <p className="text-xs text-slate-400">
-                            Not a licensed contractor. Minor work under California limits only.
-                        </p>
-                    </div>
-
-                    <div className="text-center mt-8">
-                        <Link
-                            href="/contact"
-                            className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition"
-                        >
-                            Request Service Online →
-                        </Link>
-                    </div>
+                    <p className="text-center text-xs text-slate-400">
+                        Not a licensed contractor in California. Work performed within CA Business and Professions Code limitations.
+                    </p>
                 </div>
             </section>
 
@@ -522,9 +476,9 @@ export default function HomePage() {
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-                            How It Works
+                            The Pro-Ops Process
                         </h2>
-                        <p className="text-slate-500">Three steps from &quot;things are broken&quot; to &quot;everything works.&quot;</p>
+                        <p className="text-slate-500">Infrastructure-grade project management for your home repairs.</p>
                     </div>
                     <div className="grid sm:grid-cols-3 gap-6">
                         {steps.map(({ num, title, body }) => (
@@ -542,7 +496,7 @@ export default function HomePage() {
                             href="/contact"
                             className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition"
                         >
-                            Request Service Online →
+                            Start Your Project →
                         </Link>
                     </div>
                 </div>
@@ -553,10 +507,11 @@ export default function HomePage() {
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-                            Serving All of Bakersfield, CA
+                            Serving All of Bakersfield
                         </h2>
                         <p className="text-slate-500 max-w-xl mx-auto">
-                            Based in Bakersfield — no travel fees within the metro. We cover every neighborhood from Rosedale to East Bakersfield.
+                            Complete metro coverage with rapid response times. 
+                            Infrastructure support for residential properties across all Bakersfield ZIP codes.
                         </p>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -574,7 +529,7 @@ export default function HomePage() {
                     </div>
                     <div className="text-center mt-8">
                         <Link href="/service-areas" className="text-primary font-semibold text-sm hover:underline">
-                            Not sure we cover your area? Check the full map →
+                            View full service map →
                         </Link>
                     </div>
                 </div>
@@ -585,7 +540,7 @@ export default function HomePage() {
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-                            What Bakersfield Homeowners Say
+                            Operational Excellence Verified
                         </h2>
                     </div>
                     <div className="grid sm:grid-cols-3 gap-5">
@@ -617,7 +572,7 @@ export default function HomePage() {
                             href="/contact"
                             className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition"
                         >
-                            Request Service Online →
+                            Join Our Satisfied Clients →
                         </Link>
                     </div>
                 </div>
@@ -628,9 +583,9 @@ export default function HomePage() {
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-                            Frequently Asked Questions
+                            Operational FAQs
                         </h2>
-                        <p className="text-slate-500">Everything you need to know before booking.</p>
+                        <p className="text-slate-500">Evidence-based answers to your questions.</p>
                     </div>
                     <div className="space-y-3">
                         {faqs.map(({ q, a }) => (
@@ -652,24 +607,25 @@ export default function HomePage() {
             <section className="bg-primary text-white section-padding">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-                        Ready to Fix That List?
+                        Ready for Precision Labor?
                     </h2>
                     <p className="text-primary-200 text-lg mb-8 leading-relaxed">
-                        Fill out the form above or call us now. We reply within 2 hours and can usually schedule within 1–3 days.
+                        Submit your project photos for a rapid assessment. 
+                        We respond within 2 hours, Mon–Sun, 8am–8pm.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link
                             href="/contact"
                             className="bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition text-base"
                         >
-                            Request Service Online →
+                            Get Your Quote →
                         </Link>
                         <a
-                            href="tel:+16615550100"
+                            href={PHONE_HREF}
                             className="flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-primary font-bold px-8 py-4 rounded-lg transition text-base"
                         >
                             <Phone className="w-5 h-5" />
-                            (661) 555‑0100
+                            {PHONE_NUMBER}
                         </a>
                     </div>
                 </div>
@@ -678,7 +634,7 @@ export default function HomePage() {
             {/* ── MOBILE STICKY BAR ── */}
             <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-primary border-t border-primary-light flex">
                 <a
-                    href="tel:+16615550100"
+                    href={PHONE_HREF}
                     className="flex-1 flex items-center justify-center gap-2 py-4 text-white font-bold text-sm border-r border-primary-light"
                 >
                     <Phone className="w-4 h-4" />
@@ -689,7 +645,7 @@ export default function HomePage() {
                     className="flex-1 flex items-center justify-center gap-2 py-4 bg-accent text-white font-bold text-sm"
                 >
                     <MessageSquare className="w-4 h-4" />
-                    Get Estimate
+                    Get Quote
                 </Link>
             </div>
 

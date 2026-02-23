@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Upload, CheckCircle, XCircle, Loader2, MessageSquare } from "lucide-react";
+import { Send, Upload, CheckCircle, XCircle, Loader2, MessageSquare, Camera } from "lucide-react";
+
+const PHONE_NUMBER = "(661) 610-9198";
+const PHONE_HREF = "tel:6616109198";
 
 export default function ContactForm() {
     const [loading, setLoading] = useState(false);
@@ -35,15 +38,15 @@ export default function ContactForm() {
         return (
             <div className="bg-white p-8 rounded-xl shadow-form text-center border-t-4 border-green-500">
                 <CheckCircle className="w-14 h-14 text-green-500 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-slate-800 mb-2">Request Received!</h3>
+                <h3 className="text-2xl font-bold text-slate-800 mb-2">Project Received!</h3>
                 <p className="text-slate-600 mb-3">
-                    We&apos;ll review your job and text or call you back within 2 hours to confirm your time slot.
+                    Jason will review your project and respond within 2 hours with a detailed assessment.
                 </p>
                 <p className="text-sm text-slate-500 flex items-center justify-center gap-1.5">
                     <MessageSquare className="w-4 h-4 text-primary" />
                     Have more photos? Text them to{" "}
-                    <a href="sms:+16615550100" className="text-primary font-semibold hover:underline">
-                        (661) 555‑0100
+                    <a href={PHONE_HREF} className="text-primary font-semibold hover:underline">
+                        {PHONE_NUMBER}
                     </a>
                 </p>
             </div>
@@ -67,7 +70,7 @@ export default function ContactForm() {
                         required
                         name="name"
                         type="text"
-                        placeholder="Jane Smith"
+                        placeholder="Your name"
                         className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition"
                     />
                 </div>
@@ -81,7 +84,7 @@ export default function ContactForm() {
                             name="mobile"
                             type="tel"
                             inputMode="tel"
-                            placeholder="(661) 000‑0000"
+                            placeholder="(661) 000-0000"
                             className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition"
                         />
                     </div>
@@ -90,7 +93,7 @@ export default function ContactForm() {
                         <input
                             name="email"
                             type="email"
-                            placeholder="jane@example.com"
+                            placeholder="you@email.com"
                             className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition"
                         />
                     </div>
@@ -125,25 +128,17 @@ export default function ContactForm() {
                 {/* Service Type + Preferred Date */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">Service Type *</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-1">Project Type</label>
                         <select
-                            required
                             name="serviceType"
                             defaultValue="Not Sure Yet"
                             className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition bg-white"
                         >
-                            <option value="Not Sure Yet">Not Sure Yet — Just Describe It</option>
-                            <optgroup label="— Booking Blocks —">
-                                <option value="Minimum Service Visit">Minimum Service Visit — $125</option>
-                                <option value="Half-Day (up to 4 hours)">Half-Day Block — $350 flat</option>
-                                <option value="Full-Day (up to 8 hours)">Full-Day Block — $650 flat</option>
-                            </optgroup>
-                            <optgroup label="— Smart Home (Synapse) —">
-                                <option value="Smart Doorbell + Lock Install">Smart Doorbell + Lock Install</option>
-                                <option value="Mesh Wi-Fi Optimization">Mesh Wi-Fi Optimization</option>
-                                <option value="Smart Thermostat Calibration">Smart Thermostat Calibration</option>
-                                <option value="Synapse Sync Package">Synapse Sync Package — $450+</option>
-                            </optgroup>
+                            <option value="Not Sure Yet">Not Sure Yet — Describe Below</option>
+                            <option value="Plumbing">Plumbing & Critical Systems</option>
+                            <option value="Structural">Structural & Interior Finishing</option>
+                            <option value="Property Management">Property Management</option>
+                            <option value="Smart Home">Smart Systems & Automation</option>
                         </select>
                     </div>
                     <div>
@@ -157,30 +152,35 @@ export default function ContactForm() {
                     </div>
                 </div>
 
+                {/* Photo Upload */}
+                <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">
+                        <span className="flex items-center gap-2">
+                            <Camera className="w-4 h-4 text-accent" />
+                            Project Photos (Recommended)
+                        </span>
+                    </label>
+                    <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-slate-300 rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 hover:border-accent transition">
+                        <div className="flex flex-col items-center gap-1">
+                            <Upload className="w-5 h-5 text-slate-400" />
+                            <span className="text-slate-600 text-sm">Upload up to 3 photos</span>
+                            <span className="text-slate-400 text-xs">JPG, PNG — max 10MB each</span>
+                        </div>
+                        <input name="photos" type="file" multiple accept="image/*" className="hidden" />
+                    </label>
+                </div>
+
                 {/* Description */}
                 <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Describe the Job *</label>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Project Description *</label>
                     <textarea
                         required
                         name="description"
                         rows={4}
                         minLength={10}
-                        placeholder="e.g. 'Fix squeaky door, install ceiling fan, patch drywall in bedroom, replace bathroom faucet'"
+                        placeholder="Describe your project in detail..."
                         className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition resize-none"
                     />
-                </div>
-
-                {/* Photos */}
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Photos (optional)</label>
-                    <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-300 border-dashed rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 transition">
-                        <div className="flex items-center gap-2 text-slate-500 text-sm">
-                            <Upload className="w-4 h-4" />
-                            <span>Upload up to 3 photos</span>
-                        </div>
-                        <p className="text-xs text-slate-400 mt-1">JPG, PNG, HEIC — max 10MB each</p>
-                        <input name="photos" type="file" multiple accept="image/*" className="hidden" />
-                    </label>
                 </div>
 
                 <button
@@ -193,11 +193,11 @@ export default function ContactForm() {
                     ) : (
                         <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                     )}
-                    {loading ? "Sending..." : "Get My Estimate →"}
+                    {loading ? "Sending..." : "Get My Quote →"}
                 </button>
 
                 <p className="text-xs text-center text-slate-500 pt-1">
-                    You won&apos;t be charged now. This just starts the conversation.
+                    You won&apos;t be charged now. This starts the assessment process.
                 </p>
             </form>
         </div>
