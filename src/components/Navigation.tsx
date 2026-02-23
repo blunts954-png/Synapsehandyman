@@ -39,7 +39,7 @@ export default function Navigation() {
                     >
                         <HardHat className="w-5 h-5 text-accent" />
                         <span className="hidden sm:inline">{BUSINESS_NAME}</span>
-                        <span className="sm:hidden">Pro-Ops Handyman</span>
+                        <span className="sm:hidden">Pro-Ops</span>
                     </Link>
 
                     {/* Desktop nav */}
@@ -62,7 +62,7 @@ export default function Navigation() {
                                     : "text-white/80 hover:text-white hover:bg-white/10"
                             }`}
                         >
-                            Service Areas
+                            Areas
                         </Link>
                         <Link 
                             href="/#faq" 
@@ -87,15 +87,8 @@ export default function Navigation() {
                             }`}
                         >
                             <Phone className="w-4 h-4" />
-                            <span className="hidden lg:inline">Call:</span>
                             <span>{PHONE_NUMBER}</span>
                         </a>
-                        <Link 
-                            href="/contact" 
-                            className="bg-accent hover:bg-accent-dark text-white text-sm font-bold px-5 py-2.5 rounded-lg transition shadow-lg hover:shadow-xl"
-                        >
-                            Quick Quote
-                        </Link>
                     </div>
 
                     {/* Mobile: hamburger only */}
@@ -129,7 +122,7 @@ export default function Navigation() {
                             onClick={() => setOpen(false)} 
                             className="text-slate-700 font-medium py-3 px-2 border-b border-slate-100 text-base hover:text-primary"
                         >
-                            Service Areas
+                            Areas
                         </Link>
                         <Link 
                             href="/#faq" 
@@ -138,19 +131,12 @@ export default function Navigation() {
                         >
                             FAQ
                         </Link>
-                        <Link 
-                            href="/contact" 
-                            onClick={() => setOpen(false)} 
-                            className="mt-4 bg-accent hover:bg-accent-dark text-white font-bold py-4 rounded-lg text-center text-base shadow-lg"
-                        >
-                            Quick Quote
-                        </Link>
                         <a 
                             href={PHONE_HREF}
-                            className="flex items-center justify-center gap-2 border-2 border-primary text-primary font-semibold py-4 rounded-lg mt-3 text-base hover:bg-primary hover:text-white transition"
+                            className="mt-4 bg-accent hover:bg-accent-dark text-white font-bold py-4 rounded-lg text-center text-base shadow-lg flex items-center justify-center gap-2"
                         >
-                            <Phone className="w-4 h-4" />
-                            {PHONE_NUMBER}
+                            <Phone className="w-5 h-5" />
+                            Get a Fast Quote: {PHONE_NUMBER}
                         </a>
                     </nav>
                 </div>

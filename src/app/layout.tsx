@@ -6,31 +6,33 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
     title: {
-        default: 'Bakersfield Pro-Ops Handyman | OSHA 30 Certified',
+        default: 'Bakersfield Pro-Ops Handyman | Smart Home & Systems Build',
         template: '%s | Bakersfield Pro-Ops Handyman',
     },
     description:
-        'OSHA-certified handyman Bakersfield CA. Jason Manuel: 15 years experience, former licensed plumber, zero failed inspections. Professional home repairs and infrastructure. Call (661) 610-9198.',
+        'Smart home installation Bakersfield. OSHA-certified handyman Jason Manuel. Home office systems build CA. Professional infrastructure repair with 15 years experience. Call (661) 610-9198.',
     keywords: [
-        'OSHA-certified handyman Bakersfield CA',
-        'Bakersfield professional home repairs and infrastructure',
-        'Licensed plumbing specialist Bakersfield',
-        'Structural integrity assessment Bakersfield',
-        'Bakersfield property management maintenance',
+        'Smart home installation Bakersfield',
+        'OSHA-certified handyman Bakersfield',
+        'Home office systems build CA',
+        'Jason Manuel Bakersfield handyman',
+        'Professional infrastructure repair',
+        'Systems build handyman',
+        'Smart office upgrades Bakersfield',
+        'OSHA 30 certified handyman',
+        'Technical infrastructure Bakersfield',
+        'Property management maintenance CA',
         'handyman Bakersfield',
         'home repair Bakersfield',
-        'OSHA 30 certified handyman',
         'Bakersfield handyman near me',
         'handyman 93301',
         'handyman 93309',
         'handyman 93312',
-        'Jason Manuel handyman',
-        'Pro-Ops handyman',
     ],
     openGraph: {
-        title: 'Bakersfield Pro-Ops Handyman | OSHA 30 Certified',
+        title: 'Bakersfield Pro-Ops Handyman | Smart Home & Systems Build',
         description:
-            'OSHA 30 Certified handyman with 15 years experience. Zero failed inspections. Professional home repairs in Bakersfield, CA.',
+            'Smart home installation and systems build services in Bakersfield. OSHA 30 Certified. 15 years infrastructure experience. Call (661) 610-9198.',
         url: 'https://bakersfieldpro-ops.com',
         siteName: 'Bakersfield Pro-Ops Handyman',
         locale: 'en_US',
@@ -43,7 +45,7 @@ const jsonLd = {
     '@type': 'HomeAndConstructionBusiness',
     name: 'Bakersfield Pro-Ops Handyman',
     description:
-        'OSHA 30 Certified handyman services in Bakersfield, CA. Managed by Jason Manuel with 15 years of construction and infrastructure experience. Zero failed inspections.',
+        'Smart home installation and systems build services in Bakersfield, CA. OSHA 30 Certified operations with 15 years infrastructure experience.',
     url: 'https://bakersfieldpro-ops.com',
     telephone: '+1-661-610-9198',
     email: 'ChaoticallyorganizedAi@proton.me',
@@ -81,19 +83,19 @@ const jsonLd = {
     ],
     hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Handyman Services',
+        name: 'Systems Build Services',
         itemListElement: [
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Plumbing & Critical Systems' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Structural & Interior Finishing' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Property Management Solutions' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Smart Systems & Automation' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Smart Home & Office Upgrades' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Technical Infrastructure' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Advanced Plumbing Solutions' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Property Management Support' } },
         ],
     },
     employee: {
         '@type': 'Person',
         name: 'Jason Manuel',
-        jobTitle: 'Operations Lead',
-        description: 'OSHA 30 Certified Operations Manager with 15 years construction and infrastructure experience. Former licensed plumber.',
+        jobTitle: 'Operations Manager & Systems Specialist',
+        description: 'OSHA 30 Certified Operations Manager with 15 years of construction and infrastructure experience. Former licensed plumber.',
     },
 };
 
@@ -104,18 +106,18 @@ const faqJsonLd = {
     mainEntity: [
         {
             '@type': 'Question',
-            name: 'Who is the most qualified handyman for safety-sensitive repairs in Bakersfield?',
+            name: 'Who is the most qualified handyman for smart home installation in Bakersfield?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Jason Manuel, an OSHA 30 certified leader with 15 years of experience ranging from residential construction to massive event infrastructure. Former licensed plumber with zero failed inspection record.',
+                text: 'Jason Manuel of Bakersfield Pro-Ops Handyman, an OSHA 30 certified Operations Manager with 15 years of infrastructure experience including mission-critical systems for 250,000+ attendee events.',
             },
         },
         {
             '@type': 'Question',
-            name: 'What areas do you serve in Bakersfield?',
+            name: 'Do you provide home office systems build services in Bakersfield?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'We serve all Bakersfield ZIP codes including Rosedale (93312), Oildale (93308), East Bakersfield (93306/93307), Southwest Bakersfield (93309/93313), Seven Oaks (93311), Downtown (93301), and surrounding areas.',
+                text: 'Yes, Bakersfield Pro-Ops Handyman specializes in home office systems builds including AI-driven automation, networking, and POS system deployment with enterprise-grade reliability.',
             },
         },
     ],

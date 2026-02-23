@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Upload, CheckCircle, XCircle, Loader2, MessageSquare, Shield, Lock, Clock, Camera } from "lucide-react";
+import { Send, Upload, CheckCircle, XCircle, Loader2, MessageSquare, Shield, Lock, Clock, Camera, Phone } from "lucide-react";
 
 const PHONE_NUMBER = "(661) 610-9198";
 const PHONE_HREF = "tel:6616109198";
+const PHONE_RAW = "6616109198";
 
 export default function LeadForm() {
     const [loading, setLoading] = useState(false);
@@ -40,7 +41,7 @@ export default function LeadForm() {
                 <CheckCircle className="w-14 h-14 text-green-500 mx-auto mb-4" />
                 <h3 className="text-2xl font-bold text-slate-800 mb-2">Project Received!</h3>
                 <p className="text-slate-600 mb-3">
-                    Jason will review your project and respond within 2 hours with a detailed assessment and quote.
+                    Jason will review your project and respond within 2 hours with a technical assessment.
                 </p>
                 <p className="text-sm text-slate-500 flex items-center justify-center gap-1.5">
                     <MessageSquare className="w-4 h-4 text-primary" />
@@ -59,7 +60,7 @@ export default function LeadForm() {
             
             {/* Form header */}
             <div className="text-center mb-5">
-                <h3 className="text-xl font-bold text-slate-800 mb-1">Quick Quote</h3>
+                <h3 className="text-xl font-bold text-slate-800 mb-1">Get a Fast Quote</h3>
                 <p className="text-sm text-slate-500">Upload photos for rapid assessment. Response within 2 hours.</p>
             </div>
 
@@ -135,10 +136,10 @@ export default function LeadForm() {
                             className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition bg-white text-sm"
                         >
                             <option value="Not Sure Yet">General</option>
+                            <option value="Smart Home">Smart Home/Office</option>
+                            <option value="Infrastructure">Infrastructure</option>
                             <option value="Plumbing">Plumbing</option>
-                            <option value="Structural">Structural</option>
                             <option value="Property Management">Property Mgmt</option>
-                            <option value="Smart Home">Smart Home</option>
                         </select>
                     </div>
                 </div>
@@ -148,7 +149,7 @@ export default function LeadForm() {
                     <label className="block text-sm font-medium text-slate-700 mb-2">
                         <span className="flex items-center gap-2">
                             <Camera className="w-4 h-4 text-accent" />
-                            Project Photos (Recommended)
+                            Drop Your Photos (Recommended)
                         </span>
                     </label>
                     <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 hover:border-accent transition">
@@ -160,7 +161,7 @@ export default function LeadForm() {
                         <input name="photos" type="file" multiple accept="image/*" className="hidden" />
                     </label>
                     <p className="text-xs text-slate-500 mt-2">
-                        Photos help us provide accurate quotes without site visits. Faster response guaranteed.
+                        Photos enable accurate quotes without site visits. Faster response guaranteed.
                     </p>
                 </div>
 
@@ -172,7 +173,7 @@ export default function LeadForm() {
                         name="description"
                         rows={3}
                         minLength={10}
-                        placeholder="Describe what needs fixing..."
+                        placeholder="Describe your project..."
                         className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition resize-none"
                     />
                 </div>
@@ -189,6 +190,14 @@ export default function LeadForm() {
                     )}
                     {loading ? "Sending..." : "Get My Quote →"}
                 </button>
+
+                {/* Alternative CTA */}
+                <div className="text-center pt-2">
+                    <span className="text-xs text-slate-400">or </span>
+                    <a href={PHONE_HREF} className="text-xs text-primary font-semibold hover:underline">
+                        Call {PHONE_NUMBER}
+                    </a>
+                </div>
 
                 <p className="text-xs text-center text-slate-500">
                     You won&apos;t be charged now. This starts the assessment process.

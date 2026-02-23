@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-    Droplets,
-    Home,
-    Building,
     Cpu,
+    Wrench,
+    Droplets,
+    Building,
     CheckCircle,
     Phone,
     ChevronRight,
@@ -17,89 +17,89 @@ const PHONE_NUMBER = "(661) 610-9198";
 const PHONE_HREF = "tel:6616109198";
 
 export const metadata: Metadata = {
-    title: "OSHA-Certified Handyman Services | Bakersfield Pro-Ops",
+    title: "Smart Home & Systems Build Services | Bakersfield Pro-Ops",
     description:
-        "Professional handyman services in Bakersfield: Plumbing & Critical Systems, Structural & Interior Finishing, Property Management Solutions, Smart Home Automation. OSHA 30 Certified. Call (661) 610-9198.",
+        "Smart home installation, technical infrastructure, advanced plumbing, and property management support in Bakersfield. OSHA 30 Certified. Systems build approach. Call (661) 610-9198.",
 };
 
 const services = [
     {
-        icon: Droplets,
-        id: "plumbing",
-        title: "Plumbing & Critical Systems",
+        icon: Cpu,
+        id: "smart",
+        title: "Smart Home & Office Upgrades",
         intro:
-            "Specialized repairs leveraging years of former licensure and technical scope. From leak detection to fixture installation, we handle critical water systems with OSHA-certified safety protocols.",
+            "AI-driven automation, networking, and POS system deployment. We bring enterprise-grade reliability to your home or office infrastructure. From smart locks to complete automation ecosystems.",
         tasks: [
-            "Leak detection and pipe repair",
-            "Fixture installation and replacement",
-            "Water heater connections",
-            "Drain cleaning and maintenance",
-            "Pressure testing",
-            "Emergency shut-off valve installation",
-            "Code compliance assessment",
-            "System documentation",
+            "Smart lock and access control installation",
+            "Wi-Fi mesh network optimization",
+            "Smart thermostat and climate control",
+            "Security camera and monitoring systems",
+            "POS system deployment for offices",
+            "Lighting automation and control",
+            "Voice assistant integration",
+            "System documentation and training",
         ],
-        when: "Former licensed plumber (FL) with 15 years experience. Work performed within CA handyman scope per Business and Professions Code.",
+        when: "Infrastructure-grade reliability from managing 250,000+ attendee event systems. 99.99% uptime mentality applied to your smart home.",
         accent: "bg-primary/5 border-primary/10",
         iconBg: "bg-primary",
     },
     {
-        icon: Home,
-        id: "structural",
-        title: "Structural & Interior Finishing",
+        icon: Wrench,
+        id: "infrastructure",
+        title: "Technical Infrastructure",
         intro:
-            "Expert drywall repair, flooring, and framing from a project manager who's completed 50+ homes with zero failed inspections. Structural integrity is our baseline, not a goal.",
+            "Structural integrity assessments, drywall repair, and flooring. Built with the same rigor as million-dollar retail operations. We don't just patch—we build systems that last.",
         tasks: [
+            "Structural integrity assessments",
             "Drywall repair and texture matching",
-            "Interior framing modifications",
             "Flooring installation and repair",
+            "Interior framing modifications",
             "Baseboard and trim work",
-            "Wall preparation and finishing",
-            "Load-bearing assessments",
+            "Load-bearing evaluations",
             "Code-compliant modifications",
-            "Inspection-ready workmanship",
+            "Inspection-ready documentation",
         ],
-        when: "Zero failed inspection record across 50+ residential projects. We document everything for your peace of mind.",
+        when: "Zero failed inspection record across 50+ projects. Every build meets or exceeds code requirements.",
         accent: "bg-secondary border-secondary-dark",
         iconBg: "bg-slate-700",
     },
     {
-        icon: Building,
-        id: "property",
-        title: "Property Management Solutions",
+        icon: Droplets,
+        id: "plumbing",
+        title: "Advanced Plumbing Solutions",
         intro:
-            "Tailored maintenance for landlords and property managers. CAM & CPM certified credentials mean we understand the unique demands of rental property maintenance.",
+            "Leveraging deep technical scope and former licensure. Critical systems repair with safety-first protocols. We handle the jobs that require technical expertise, not just a wrench.",
         tasks: [
-            "Turnover preparation and repairs",
-            "Preventive maintenance programs",
-            "Tenant coordination",
-            "Emergency response",
-            "Safety compliance checks",
-            "Documentation and reporting",
-            "Bulk repair coordination",
-            "Vendor management support",
+            "Leak detection and pipe repair",
+            "Fixture installation and upgrades",
+            "Water heater connections",
+            "Drain cleaning and maintenance",
+            "Pressure testing and diagnostics",
+            "Emergency shut-off systems",
+            "Code compliance assessment",
+            "System documentation",
         ],
-        when: "Certified Apartment Manager (CAM) and Certified Property Manager (CPM) credentials. We speak property management.",
+        when: "Former Licensed Plumber (FL) with 15 years experience. Work performed within CA handyman scope per Business and Professions Code.",
         accent: "bg-primary/5 border-primary/10",
         iconBg: "bg-primary",
     },
     {
-        icon: Cpu,
-        id: "smart",
-        title: "Smart Systems & Automation",
+        icon: Building,
+        id: "property",
+        title: "Property Management Support",
         intro:
-            "Modernizing homes via Chaotically Organized AI. Smart locks, thermostats, Wi-Fi optimization, and home automation that actually works—installed with infrastructure-grade precision.",
+            "Comprehensive maintenance for multi-family and retail environments. CPM & CAM certified operational excellence. We speak property management fluently.",
         tasks: [
-            "Smart lock installation",
-            "Thermostat setup and calibration",
-            "Wi-Fi mesh network optimization",
-            "Security camera installation",
-            "Smart lighting systems",
-            "Home automation hubs",
-            "Device integration",
-            "User training and documentation",
+            "Turnover preparation and repairs",
+            "Preventive maintenance programs",
+            "Tenant coordination and scheduling",
+            "Emergency response protocols",
+            "Safety compliance inspections",
+            "Detailed documentation and reporting",
+            "Bulk repair coordination",
+            "Vendor management support",
         ],
-        when: "Technical infrastructure experience from managing 250,000+ attendee event systems. Enterprise-grade reliability for your home.",
+        when: "Certified Property Manager (CPM) and Certified Apartment Manager (CAM) credentials. Professional-grade service for your portfolio.",
         accent: "bg-secondary border-secondary-dark",
         iconBg: "bg-slate-700",
     },
@@ -115,14 +115,14 @@ export default function ServicesPage() {
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <div className="inline-flex items-center gap-2 bg-accent/20 text-accent px-3 py-1.5 rounded-full text-sm font-semibold mb-4">
                         <HardHat className="w-4 h-4" />
-                        OSHA 30 Certified Operations
+                        OSHA 30 Certified Systems Build
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-                        Core Competencies
+                        Systems Build Services
                     </h1>
                     <p className="text-slate-300 text-lg max-w-2xl mx-auto mb-8">
-                        Four pillars of operational excellence built over 15 years of construction, 
-                        infrastructure, and property management experience.
+                        Four pillars of operational excellence. Technical infrastructure expertise 
+                        for modern homes and offices in Bakersfield.
                     </p>
                     <div className="flex flex-wrap justify-center gap-3">
                         {services.map(({ id, title }) => (
@@ -169,19 +169,19 @@ export default function ServicesPage() {
                                 </div>
 
                                 <div className="mt-5 flex flex-wrap gap-3">
-                                    <Link
-                                        href="/contact"
-                                        className="bg-accent hover:bg-accent-dark text-white font-bold px-6 py-2.5 rounded-lg text-sm transition shadow-lg"
-                                    >
-                                        Book This Service →
-                                    </Link>
                                     <a
                                         href={PHONE_HREF}
-                                        className="flex items-center gap-2 border border-slate-300 text-slate-600 hover:text-slate-900 font-medium px-6 py-2.5 rounded-lg text-sm transition"
+                                        className="bg-accent hover:bg-accent-dark text-white font-bold px-6 py-2.5 rounded-lg text-sm transition shadow-lg flex items-center gap-2"
                                     >
                                         <Phone className="w-4 h-4" />
-                                        Call to Discuss
+                                        Get a Fast Quote: {PHONE_NUMBER}
                                     </a>
+                                    <Link
+                                        href="/contact"
+                                        className="flex items-center gap-2 border border-slate-300 text-slate-600 hover:text-slate-900 font-medium px-6 py-2.5 rounded-lg text-sm transition"
+                                    >
+                                        Submit Online
+                                    </Link>
                                 </div>
                             </div>
                         </div>
@@ -192,25 +192,25 @@ export default function ServicesPage() {
             {/* Bottom CTA */}
             <section className="bg-primary text-white py-14">
                 <div className="max-w-3xl mx-auto px-4 text-center">
-                    <h2 className="text-2xl sm:text-3xl font-bold mb-3">Have a Unique Project?</h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold mb-3">Have a Complex Project?</h2>
                     <p className="text-primary-200 mb-7">
-                        Send us a description or photos and we&apos;ll assess if it&apos;s within our operational scope. 
-                        Most infrastructure and repair challenges are.
+                        Send us your requirements and we&apos;ll assess if it&apos;s within our operational scope. 
+                        Most infrastructure and systems challenges are.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link
-                            href="/contact"
-                            className="bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg transition shadow-lg"
-                        >
-                            Submit Your Project →
-                        </Link>
                         <a
                             href={PHONE_HREF}
-                            className="flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-primary font-bold px-8 py-4 rounded-lg transition"
+                            className="bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg transition shadow-lg flex items-center justify-center gap-2"
                         >
                             <Phone className="w-5 h-5" />
-                            {PHONE_NUMBER}
+                            Get a Fast Quote: {PHONE_NUMBER}
                         </a>
+                        <Link
+                            href="/contact"
+                            className="flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-primary font-bold px-8 py-4 rounded-lg transition"
+                        >
+                            Submit Your Project
+                        </Link>
                     </div>
                 </div>
             </section>

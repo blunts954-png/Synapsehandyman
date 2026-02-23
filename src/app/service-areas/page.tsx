@@ -8,9 +8,9 @@ const PHONE_NUMBER = "(661) 610-9198";
 const PHONE_HREF = "tel:6616109198";
 
 export const metadata: Metadata = {
-    title: "Service Areas | Bakersfield Pro-Ops Handyman Coverage",
+    title: "Service Areas | Smart Home & Systems Build Bakersfield",
     description:
-        "Bakersfield Pro-Ops Handyman serves all Bakersfield neighborhoods: Rosedale, Seven Oaks, Southwest Bakersfield, Downtown, Oildale, and more. OSHA 30 Certified. No travel fees within metro.",
+        "Bakersfield Pro-Ops Handyman serves all Bakersfield neighborhoods. Smart home installation and systems build services for homes and offices. OSHA 30 Certified. Call (661) 610-9198.",
 };
 
 const areas = [
@@ -19,80 +19,80 @@ const areas = [
         name: "Rosedale",
         zips: ["93312"],
         description:
-            "Rosedale is one of Bakersfield's fastest-growing communities in the northwest. We regularly serve homeowners along Calloway Drive and Jewetta Avenue. Common projects: smart home installs, fixture upgrades, and structural repairs in newer construction.",
-        popular: ["Smart home automation", "Fixture installation", "Drywall finishing"],
+            "Rosedale is one of Bakersfield's fastest-growing communities. We regularly serve homeowners and offices along Calloway Drive and Jewetta Avenue. Popular: smart home automation, office networking, and infrastructure upgrades.",
+        popular: ["Smart home systems", "Office networking", "Infrastructure upgrades"],
     },
     {
         id: "seven-oaks",
         name: "Seven Oaks",
         zips: ["93311"],
         description:
-            "Seven Oaks is a master-planned community with newer construction homes that often need finishing touches. Our CAM/CPM background makes us ideal for HOA-compliant exterior work and interior upgrades.",
-        popular: ["Smart lock installation", "TV mounting with cable management", "HOA-compliant repairs"],
+            "Seven Oaks is a master-planned community with newer construction. Our CAM/CPM background makes us ideal for HOA-compliant smart home installations and office build-outs.",
+        popular: ["Smart lock systems", "Home office builds", "HOA-compliant work"],
     },
     {
         id: "southwest",
         name: "Southwest Bakersfield",
         zips: ["93309", "93313"],
         description:
-            "SW Bakersfield — including areas along White Lane, Ming Avenue, and Gosford Road — is one of our busiest zones. Lots of established neighborhoods with homes due for professional maintenance and system upgrades.",
-        popular: ["Plumbing repairs", "Property management maintenance", "System upgrades"],
+            "SW Bakersfield — including areas along White Lane, Ming Avenue, and Gosford Road — is one of our busiest zones. Established neighborhoods with growing demand for smart upgrades.",
+        popular: ["Smart upgrades", "Plumbing systems", "Property maintenance"],
     },
     {
         id: "downtown",
         name: "Downtown Bakersfield",
         zips: ["93301"],
         description:
-            "Downtown includes the historic core and surrounding older neighborhoods. Older homes have character — and maintenance needs. We handle structural repairs, fixture updates, and code compliance work.",
-        popular: ["Structural repairs", "Fixture updates", "Code compliance work"],
+            "Downtown includes the historic core and surrounding neighborhoods. We handle office build-outs, smart retrofits, and code compliance work for commercial clients.",
+        popular: ["Office build-outs", "Smart retrofits", "Code compliance"],
     },
     {
         id: "oildale",
         name: "Oildale",
         zips: ["93308"],
         description:
-            "Oildale sits just north of the Kern River with a mix of older homes and well-kept ranchers. Common jobs: door alignment on older frames, weatherstripping, and critical system repairs.",
-        popular: ["Door and hardware fixes", "Weatherstripping", "Plumbing repairs"],
+            "Oildale sits just north of the Kern River. Common jobs include critical system repairs, smart home entry systems, and infrastructure updates.",
+        popular: ["System repairs", "Smart entry systems", "Infrastructure updates"],
     },
     {
         id: "east-bakersfield",
         name: "East Bakersfield",
         zips: ["93306", "93307"],
         description:
-            "East Bakersfield covers a wide swath — from neighborhoods near Panorama Drive down through areas east of Union Avenue. Homes range from post-war bungalows to 1980s tract homes requiring varied expertise.",
-        popular: ["General punch lists", "Drywall patching", "Home maintenance packages"],
+            "East Bakersfield covers a wide area — from neighborhoods near Panorama Drive to areas east of Union Avenue. Homes and offices requiring varied technical expertise.",
+        popular: ["General systems", "Smart installations", "Maintenance programs"],
     },
     {
         id: "stockdale",
         name: "Stockdale",
         zips: ["93309"],
         description:
-            "The Stockdale area along Stockdale Highway features established neighborhoods with mature trees and larger lots. We handle outdoor maintenance, interior repairs, and seasonal punch lists throughout this corridor.",
-        popular: ["Outdoor maintenance", "Interior repairs", "Seasonal punch lists"],
+            "The Stockdale area features established neighborhoods and commercial spaces. We handle office infrastructure, smart home installations, and seasonal maintenance.",
+        popular: ["Office infrastructure", "Smart homes", "System maintenance"],
     },
     {
         id: "greenacres",
         name: "Greenacres",
         zips: ["93307"],
         description:
-            "Greenacres is a well-established neighborhood east of downtown with a tight-knit community feel. Homes here often need the standard list: cabinet hardware, door fixes, drywall patches, and fixture upgrades.",
-        popular: ["Cabinet hardware", "Door fixes", "Drywall patches"],
+            "Greenacres is a well-established neighborhood east of downtown. Homes here benefit from our systems-build approach to repairs and upgrades.",
+        popular: ["System upgrades", "Smart retrofits", "Infrastructure repairs"],
     },
     {
         id: "kern-city",
         name: "Kern City",
         zips: ["93305"],
         description:
-            "Kern City, located in northeast Bakersfield near the river, has a mix of mid-century homes and more recent construction. We cover repair and maintenance tasks including bathroom re-caulking and system checks.",
-        popular: ["Bathroom repairs", "System maintenance", "General repairs"],
+            "Kern City, located in northeast Bakersfield, has a mix of mid-century homes and newer construction. We cover smart system installs and technical infrastructure work.",
+        popular: ["Smart systems", "Infrastructure work", "General repairs"],
     },
     {
         id: "panorama-hills",
         name: "Panorama Hills",
         zips: ["93306"],
         description:
-            "Panorama Hills sits on the northeast ridge above Bakersfield with scenic views. Interior handyman work is our focus here — drywall, fixtures, doors, and punch lists for homeowners who want reliable help.",
-        popular: ["Interior punch lists", "Fixture installs", "Drywall repairs"],
+            "Panorama Hills sits on the northeast ridge above Bakersfield. Interior systems work is our focus — smart home tech, fixtures, and infrastructure for discerning homeowners.",
+        popular: ["Smart home tech", "Fixture installs", "Infrastructure updates"],
     },
 ];
 
@@ -106,14 +106,14 @@ export default function ServiceAreasPage() {
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <div className="inline-flex items-center gap-2 bg-accent/20 text-accent px-3 py-1.5 rounded-full text-sm font-semibold mb-4">
                         <HardHat className="w-4 h-4" />
-                        Complete Metro Coverage
+                        Homes & Offices Served
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-                        Serving All of Bakersfield
+                        Serving Bakersfield Homes & Offices
                     </h1>
                     <p className="text-slate-300 text-lg max-w-2xl mx-auto mb-6">
-                        No travel fees within Bakersfield metro. OSHA 30 Certified handyman services 
-                        from Rosedale to Panorama Hills.
+                        Complete metro coverage for residential and commercial systems builds. 
+                        OSHA 30 Certified service across all Bakersfield ZIP codes.
                     </p>
                     <div className="flex flex-wrap justify-center gap-2">
                         {areas.map(({ id, name, zips }) => (
@@ -163,12 +163,12 @@ export default function ServiceAreasPage() {
                                             </li>
                                         ))}
                                     </ul>
-                                    <Link
-                                        href="/contact"
+                                    <a
+                                        href={PHONE_HREF}
                                         className="mt-4 block text-center bg-accent hover:bg-accent-dark text-white font-bold py-2.5 rounded-lg text-sm transition shadow-lg"
                                     >
-                                        Book in {name} →
-                                    </Link>
+                                        Get a Quote: {PHONE_NUMBER}
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -181,23 +181,23 @@ export default function ServiceAreasPage() {
                 <div className="max-w-3xl mx-auto px-4 text-center">
                     <h2 className="text-2xl font-bold mb-3">Don&apos;t See Your Neighborhood?</h2>
                     <p className="text-slate-400 mb-7 text-sm">
-                        We occasionally serve surrounding areas on request. Contact us and we&apos;ll 
-                        let you know if we can make it work.
+                        We serve surrounding areas on request. Contact us and we&apos;ll 
+                        let you know if we can support your systems build project.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link
-                            href="/contact"
-                            className="bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg transition shadow-lg"
-                        >
-                            Request Service →
-                        </Link>
                         <a
                             href={PHONE_HREF}
-                            className="flex items-center justify-center gap-2 border border-slate-600 text-slate-300 hover:text-white font-bold px-8 py-4 rounded-lg transition"
+                            className="bg-accent hover:bg-accent-dark text-white font-bold px-8 py-4 rounded-lg transition shadow-lg flex items-center justify-center gap-2"
                         >
                             <Phone className="w-5 h-5" />
-                            {PHONE_NUMBER}
+                            Get a Fast Quote: {PHONE_NUMBER}
                         </a>
+                        <Link
+                            href="/contact"
+                            className="flex items-center justify-center gap-2 border border-slate-600 text-slate-300 hover:text-white font-bold px-8 py-4 rounded-lg transition"
+                        >
+                            Submit Online
+                        </Link>
                     </div>
                 </div>
             </section>

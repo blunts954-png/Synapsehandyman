@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Phone, MessageSquare, Clock, Shield, CheckCircle, HardHat, Award } from "lucide-react";
+import { Phone, MessageSquare, Clock, Shield, CheckCircle, HardHat, Award, Droplets, Building } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
@@ -10,15 +10,15 @@ const EMAIL = "ChaoticallyorganizedAi@proton.me";
 const HOURS = "Mon–Sun: 8am – 8pm";
 
 export const metadata: Metadata = {
-    title: "Contact & Quick Quote | OSHA 30 Certified Handyman Bakersfield",
+    title: "Get a Fast Quote | Smart Home & Systems Build Bakersfield",
     description:
-        "Request a quote from Bakersfield Pro-Ops Handyman. OSHA 30 Certified. Upload project photos for rapid assessment. Response within 2 hours. Call (661) 610-9198.",
+        "Request a quote from Bakersfield Pro-Ops Handyman. Smart home installation and systems build services. OSHA 30 Certified. Upload project photos. Call (661) 610-9198.",
 };
 
 const contactMethods = [
     {
         icon: Phone,
-        title: "Call or Text",
+        title: "Get a Fast Quote",
         detail: PHONE_NUMBER,
         sub: HOURS,
         href: PHONE_HREF,
@@ -29,7 +29,7 @@ const contactMethods = [
         title: "Send Photos",
         detail: PHONE_NUMBER,
         sub: "Text project photos for faster quotes",
-        href: `sms:${PHONE_NUMBER.replace(/[^0-9]/g, '')}`,
+        href: `sms:6616109198`,
         label: "Send Photos",
     },
     {
@@ -46,13 +46,14 @@ const trustItems = [
     "OSHA 30 Certified operations",
     "Zero failed inspections record",
     "15 years infrastructure experience",
-    "Detailed scope before any work",
+    "Detailed technical assessment",
 ];
 
 const certifications = [
-    { icon: HardHat, label: "OSHA 30 Certified" },
-    { icon: Award, label: "Former Licensed Plumber" },
-    { icon: Shield, label: "CAM & CPM Certified" },
+    { icon: HardHat, label: "OSHA 30-Construction Safety & Health" },
+    { icon: Droplets, label: "Former Licensed Plumber (FL)" },
+    { icon: Building, label: "CPM & CAM Certified" },
+    { icon: CheckCircle, label: "Zero Failed Inspections" },
 ];
 
 export default function ContactPage() {
@@ -64,7 +65,7 @@ export default function ContactPage() {
             <section className="bg-primary text-white pt-24 pb-12 sm:pb-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-                        Get Your Project Assessment
+                        Get a Fast Quote: {PHONE_NUMBER}
                     </h1>
                     <p className="text-slate-300 text-lg max-w-xl mx-auto">
                         Upload photos of your project for a rapid, accurate quote. 
@@ -117,7 +118,7 @@ export default function ContactPage() {
                         <div className="space-y-5">
                             {/* Certifications */}
                             <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-card">
-                                <h3 className="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Certifications</h3>
+                                <h3 className="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Certified Excellence</h3>
                                 <div className="space-y-3">
                                     {certifications.map(({ icon: Icon, label }) => (
                                         <div key={label} className="flex items-center gap-2 text-sm text-slate-700">
@@ -167,7 +168,7 @@ export default function ContactPage() {
                                     <Phone className="w-4 h-4 text-white" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-sm">Prefer to Call?</p>
+                                    <p className="font-bold text-sm">Get a Fast Quote</p>
                                     <p className="text-accent text-sm font-semibold">{PHONE_NUMBER}</p>
                                 </div>
                             </a>

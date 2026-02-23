@@ -18,8 +18,8 @@ export default function Footer() {
                             <span className="text-white font-bold text-lg tracking-tight">Bakersfield Pro-Ops</span>
                         </Link>
                         <p className="text-sm leading-relaxed mb-4">
-                            OSHA 30 Certified handyman services with 15 years of operational excellence. 
-                            Zero failed inspections. Precision labor for your home.
+                            Smart Home Upgrades. Systems Built for Homes & Offices. 
+                            OSHA 30 Certified operations with 15 years infrastructure excellence.
                         </p>
                         <p className="text-xs text-slate-500 leading-relaxed">
                             {HOURS}
@@ -30,16 +30,16 @@ export default function Footer() {
                     <div>
                         <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Services</h4>
                         <ul className="space-y-2 text-sm">
-                            <li><Link href="/services#plumbing" className="hover:text-white transition">Plumbing & Critical Systems</Link></li>
-                            <li><Link href="/services#structural" className="hover:text-white transition">Structural & Finishing</Link></li>
+                            <li><Link href="/services#smart" className="hover:text-white transition">Smart Home & Office</Link></li>
+                            <li><Link href="/services#infrastructure" className="hover:text-white transition">Technical Infrastructure</Link></li>
+                            <li><Link href="/services#plumbing" className="hover:text-white transition">Advanced Plumbing</Link></li>
                             <li><Link href="/services#property" className="hover:text-white transition">Property Management</Link></li>
-                            <li><Link href="/services#smart" className="hover:text-white transition">Smart Home Automation</Link></li>
                         </ul>
                     </div>
 
                     {/* Service Areas */}
                     <div>
-                        <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Service Areas</h4>
+                        <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Areas</h4>
                         <ul className="space-y-2 text-sm">
                             <li><Link href="/service-areas#rosedale" className="hover:text-white transition">Rosedale</Link></li>
                             <li><Link href="/service-areas#seven-oaks" className="hover:text-white transition">Seven Oaks</Link></li>
@@ -79,7 +79,7 @@ export default function Footer() {
                             © {new Date().getFullYear()} Bakersfield Pro-Ops Handyman. All rights reserved.
                         </p>
                         <p className="text-xs text-slate-600">
-                            Not a licensed contractor in California. Work within CA Business and Professions Code limits.
+                            Not a licensed contractor in CA. Work within CA Business and Professions Code limits.
                         </p>
                     </div>
                     <div className="text-center mt-4">
